@@ -6,6 +6,19 @@
 namespace Rainbomizer {
 
 /*******************************************************/
+void
+ExceptionHandlerMgr::RunThread ()
+{
+    std::thread ([] {
+        while (true)
+        {
+            Sleep (1000);
+            SetUnhandledExceptionFilter (RunExceptionHandler);
+        }
+    }).detach ();
+}
+
+/*******************************************************/
 ExceptionHandlerMgr &
 ExceptionHandlerMgr::GetInstance ()
 {
@@ -18,6 +31,8 @@ void
 ExceptionHandlerMgr::Init ()
 {
     SetUnhandledExceptionFilter (RunExceptionHandler);
+    //AddVectoredExceptionHandler (1, RunExceptionHandler);
+    //RunThread ();
 }
 
 /*******************************************************/
@@ -27,6 +42,8 @@ ExceptionHandlerMgr::ExceptionHandlerMgr ()
 
     atexit (RunExitHandler);
     SetUnhandledExceptionFilter (RunExceptionHandler);
+    RunThread ();
+    //AddVectoredExceptionHandler (1, RunExceptionHandler);
 }
 
 /*******************************************************/

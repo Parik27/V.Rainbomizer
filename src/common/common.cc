@@ -24,7 +24,8 @@ Common::InitialiseHashes ()
     if (!VerifyAndValidatePatterns ("Common Hashes"))
         return;
 
-    for (size_t i = 0; i < CStreaming::ms_aModelPointers->m_nAllocated; i++)
+    for (size_t i = 0; i < 0xF230; i++)
+             //CStreaming::ms_aModelPointers->m_nAllocated; i++)
         {
             auto info = CStreaming::ms_aModelPointers->m_pData[i];
             if (!info)

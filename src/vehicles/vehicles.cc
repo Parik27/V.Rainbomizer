@@ -289,8 +289,8 @@ class ScriptVehicleRandomizer
     static void
     InitialiseRandomVehiclesHook ()
     {
-        RegisterHook ((void *) GAMEADDR (100153), CVehicle__IsVehDriveable4137,
-                      IsVehDriveableHook);
+        // RegisterHook ((void *) GAMEADDR (100153), CVehicle__IsVehDriveable4137,
+        //               IsVehDriveableHook);
 
         ReplaceJmpHook__fastcall<0x7c1c0, uint32_t, uint32_t, Vector3_native *,
                                  float, bool, bool> (

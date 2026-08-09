@@ -7,6 +7,9 @@
 #include <sstream>
 #include <Utils.hh>
 #include "vehicle_cacheMgr.hh"
+#include <CTheScripts.hh>
+
+using namespace NativeLiterals;
 
 bool
 ScriptVehiclePattern::VehicleTypes::GetValue (uint32_t type)
@@ -43,7 +46,7 @@ ScriptVehiclePattern::DoesVehicleMatchPattern (uint32_t hash)
     if (!model)
         return false;
 
-    uint32_t numSeats = GET_VEHICLE_MODEL_NUMBER_OF_SEATS (hash);
+    uint32_t numSeats = "GET_VEHICLE_MODEL_NUMBER_OF_SEATS"_n (hash);
 
     // Seat check
     if (numSeats < m_nSeatCheck)
