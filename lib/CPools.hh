@@ -1,6 +1,8 @@
 #pragma once
 
 #include "memory/GameAddress.hh"
+#include "GameVersion.hh"
+#include <bit>
 #include <cstdint>
 #include <iterator>
 
@@ -148,6 +150,27 @@ static_assert (sizeof (CPool<void *>) == 40);
 struct CVehicleStruct;
 struct CVehicleStreamRequestGfx;
 
+struct EnhancedEncryptedPool
+{
+    uint8_t  m_Valid;
+    uint8_t  m_Pad[7];
+    uint64_t m_Encrypted;
+    uint64_t m_Key;
+
+    template <int KeyRot = 0x1d, int ValShift = 5>
+    void *
+    Decrypt () const
+    {
+        if (!(m_Valid & 1))
+            return nullptr;
+
+        uint64_t k = std::rotl (m_Key, KeyRot);
+        uint64_t v = std::rotl (m_Encrypted ^ k, 32);
+        v          = std::rotl (v, static_cast<int> ((k & 0x1f) + ValShift));
+        return reinterpret_cast<void *> (~v);
+    }
+};
+
 class CPools
 {
 public:
@@ -157,17 +180,43 @@ public:
     inline static GameVariable<CPool<CVehicleStreamRequestGfx> *, 100118>
         g_pVehicleStreamRequestGfxPool{};
 
-    GAME_ADDR_WRAPPER
-    inline static CPool<CVehicleStruct> *&
-    GetVehicleStructPool ()
+    template <typename T>
+    static CPool<T> *
+    ToLegacyLayout (void *rawPool)
     {
-        return g_pVehicleStructPool;
-    };
+        if (!rawPool)
+            return nullptr;
+        if (GameVersion::IsEnhanced ())
+            return reinterpret_cast<CPool<T> *> (
+                reinterpret_cast<uint8_t *> (rawPool) + 8);
+        return reinterpret_cast<CPool<T> *> (rawPool);
+    }
+
+    template <typename T, int KeyRot = 0x1d, int ValShift = 5, uintptr_t Addr>
+    static CPool<T> *
+    GetEncryptedPool (GameVariable<CPool<T> *, Addr> &poolVar)
+    {
+        if (GameVersion::IsEnhanced ())
+            {
+                auto *enc = reinterpret_cast<const EnhancedEncryptedPool *> (
+                    &poolVar.Get ());
+                return ToLegacyLayout<T> (enc->Decrypt<KeyRot, ValShift> ());
+            }
+        return poolVar.Get ();
+    }
 
     GAME_ADDR_WRAPPER
-    inline static auto *&
+    inline static CPool<CVehicleStruct> *
+    GetVehicleStructPool ()
+    {
+        return ToLegacyLayout<CVehicleStruct> (g_pVehicleStructPool.Get ());
+    }
+
+    GAME_ADDR_WRAPPER
+    inline static CPool<CVehicleStreamRequestGfx> *
     GetVehicleStreamRequestGxtPool ()
     {
-        return g_pVehicleStreamRequestGfxPool.Get();
-    };
+        return GetEncryptedPool<CVehicleStreamRequestGfx, 0x1d, 5> (
+            g_pVehicleStreamRequestGfxPool);
+    }
 };

@@ -13,6 +13,7 @@
 
 #include <common/logger.hh>
 #include <common/events.hh>
+#include <common/minhook.hh>
 
 #include <peds/peds_Compatibility.hh>
 #include <utility>
@@ -353,8 +354,8 @@ public:
 
         "IS_PED_IN_COVER"_n.Hook (FixTakeCoverCheck);
 
-        REGISTER_HOOK (100023,
-                       ImproveAnimalMotion, aiTask *, CPed *, sMotionTaskData *,
-                       bool);
+        REGISTER_MH_HOOK (100091,
+                          ImproveAnimalMotion, aiTask *, CPed *,
+                          sMotionTaskData *, bool);
     }
 };

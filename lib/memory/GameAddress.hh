@@ -20,7 +20,12 @@
 template <uintptr_t Address> class GameAddress
 {
     inline static uintptr_t resolvedAddress = Address;
-    inline static bool      resolved        = false;
+    inline static struct
+    {
+        bool IsResolved : 1 = false;
+        bool IsOptional : 1 = false;
+
+    } resolutionInfo;
 
 #ifdef DEBUG_GAME_ADDRESSES
     inline static bool unresolvedMessagePrinted = false;
@@ -64,7 +69,19 @@ public:
     static bool
     IsResolved ()
     {
-        return resolved;
+        return resolutionInfo.IsResolved;
+    }
+
+    static bool
+    IsOptional ()
+    {
+        return resolutionInfo.IsOptional;
+    }
+
+    static void
+    SetOptional (bool optional)
+    {
+        resolutionInfo.IsOptional = optional;
     }
 
     static const uintptr_t &
@@ -78,8 +95,8 @@ public:
     {
         if (addr != 0)
             {
-                resolvedAddress = addr;
-                resolved        = true;
+                resolvedAddress           = addr;
+                resolutionInfo.IsResolved = true;
 
                 Rainbomizer::Logger::LogMessage (
                     "GameAddress %d resolved to %p", Address, resolvedAddress);
@@ -176,6 +193,22 @@ public:
             return Get ();
         else
             return &Get ();
+    }
+};
+
+template <uintptr_t Address1, uintptr_t Address2> class GameAddressRange
+{
+public:
+    static uintptr_t GetSize ()
+    {
+        return GameAddress <Address2>::Get () - GameAddress <Address1>::Get ();
+    }
+
+
+    static void
+    Nop ()
+    {
+        GameAddress<Address1>::Nop (GetSize ());
     }
 };
 

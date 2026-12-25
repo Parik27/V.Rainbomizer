@@ -365,6 +365,8 @@ MissionRandomizer_Commands::OnMissionEnd (bool pass, uint32_t origHash,
     MR::sm_Globals.GetMfFlag (FLAG_H_RURAL_LOAD_TREV_WIN) = false;
 
     sm_ForcedDoorStates.clear ();
+
+    MakeAllPlayersAvailable ();
 }
 
 /*******************************************************/

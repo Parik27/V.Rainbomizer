@@ -1,6 +1,7 @@
 #pragma once
 
 #include "memory/GameAddress.hh"
+#include <GameVersion.hh>
 #include <array>
 #include <cstdint>
 #include <Utils.hh>
@@ -137,7 +138,13 @@ public:
             100013,
             RandomizePedToLoad, uint32_t, CStreaming *, bool);
 
-        GameAddress<100012>::Nop (5);
+        // The VehicleModelInfo contains model names for drivers for a
+        // particular vehicle. This skips reading them so that we can have
+        // random models assigned to the vehicle.
+        if (GameVersion::IsEnhanced ())
+            GameAddress<100012>::WriteMemory<uint16_t> (0xE990);
+        else
+            GameAddress<100012>::Nop (5);
 
 #ifdef RANDOMIZE_PED_GROUPS
         ModelsListRandomizer::Initialise(true, false);

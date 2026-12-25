@@ -1,6 +1,7 @@
 #include "CPed.hh"
 #include "Patterns/Patterns.hh"
 #include "common/common.hh"
+#include "common/minhook.hh"
 #include "memory/GameAddress.hh"
 #include "rage.hh"
 #include <Utils.hh>
@@ -61,9 +62,14 @@ class PedRandomizerSkeletonFixes
 
         // Folks over at R* didn't check if a ped has a spine before doing
         // operations with their matrices, so this one does it for them.
-        for (size_t offset : {0, 16, 40, 63, 86})
-            RegisterHook ((void*) (p + offset), CPed_GetBoneIndex,
-                          FixSkeletonBoneCrashes<CPed_GetBoneIndex>);
+
+        // R* has fixed it in later versions
+        if (GameAddress<100022>::IsResolved ())
+            {
+                for (size_t offset : {0, 16, 40, 63, 86})
+                    RegisterHook ((void *) (p + offset), CPed_GetBoneIndex,
+                                  FixSkeletonBoneCrashes<CPed_GetBoneIndex>);
+            }
     }
 
 public:
@@ -73,15 +79,12 @@ public:
             return;
 
         // SetGlobalMtx
-        REGISTER_JMP_HOOK (
-            18,
-            100020, Fix_crSkeleton_SetGlobalMtx, void, crSkeleton *, uint32_t,
-            rage::Mat34V *);
+        REGISTER_MH_HOOK (100020, Fix_crSkeleton_SetGlobalMtx, void,
+                          crSkeleton *, uint32_t, rage::Mat34V *);
 
         // GetGlobalMtx
-        REGISTER_JMP_HOOK (17,
-                           100021, Fix_crSkeleton_GetGlobalMtx, void, crSkeleton *,
-                           uint32_t, rage::Mat34V *);
+        REGISTER_MH_HOOK (100021, Fix_crSkeleton_GetGlobalMtx, void,
+                          crSkeleton *, uint32_t, rage::Mat34V *);
 
         RegisterTorsoIkProcessFix ();
     }

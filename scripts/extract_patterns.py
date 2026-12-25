@@ -43,7 +43,9 @@ def generate_resolve_patterns_body (all_ids):
     body = "\n"
     for id_val in all_ids:
         body += f"GameAddress<{id_val}>::SetResolvedAddress(manager.GetResolvedAddress ({id_val}));\n"
+        body += f"GameAddress<{id_val}>::SetOptional(manager.IsOptional ({id_val}));\n"
     return body
+
 
 if __name__ == "__main__":
     if len(sys.argv) < 3: sys.exit(0)
@@ -76,7 +78,7 @@ if __name__ == "__main__":
         template<const uint32_t ... ids>
         bool CheckIds ()
         {{
-            return (... && GameAddress<ids>::IsResolved ());
+            return (... && (GameAddress<ids>::IsResolved () || GameAddress<ids>::IsOptional ()));
         }}
 
         void ResolveGameAddresses (const Rainbomizer::RuntimePatternManager &manager)

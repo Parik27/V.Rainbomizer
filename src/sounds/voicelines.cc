@@ -13,6 +13,7 @@
 #include <audEngine.hh>
 #include <thread>
 #include <common/config.hh>
+#include <common/minhook.hh>
 
 #ifdef ENABLE_DEBUG_MENU
 #include <debug/base.hh>
@@ -319,10 +320,10 @@ class VoiceLineRandomizer
             .Activate ();
 
         // To correct the random variation the audio engine gets for the sounds.
-        // <true> = JMP instruction
-        RegisterHook<true> ((void *) GAMEADDR (100067),
-                            FindRandomValidVariationForVoiceAndContext_93837,
-                            CorrectFindRandomVariation);
+        MinHookWrapper::RegisterHook (
+            (void *) GAMEADDR (100067),
+            FindRandomValidVariationForVoiceAndContext_93837,
+            CorrectFindRandomVariation);
 
         // To correct the actual sound name it uses for initialising the speech
         // sound.

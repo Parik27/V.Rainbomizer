@@ -1,6 +1,7 @@
 #include "CModelInfo.hh"
 #include "Patterns/Patterns.hh"
 #include "common/common.hh"
+#include "common/minhook.hh"
 #include "injector/injector.hpp"
 #include "memory/GameAddress.hh"
 #include "vehicles/vehicle_common.hh"
@@ -139,9 +140,9 @@ public:
         VehicleRandomizerHelper::InitialiseDLCDespawnFix ();
 
         // Randomize Dispatch service
-        RegisterJmpHook<15> ((void *) GAMEADDR (100073),
-                             CDispatchService_GetVehicleSetModels98c,
-                             RandomizeDispatchVehicleSet);
+        MinHookWrapper::RegisterHook ((void *) GAMEADDR (100073),
+                                      CDispatchService_GetVehicleSetModels98c,
+                                      RandomizeDispatchVehicleSet);
 
         // Disable SWAT vehicle check (so that you can spawn SWAT on non-normal
         // vehicles)

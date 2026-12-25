@@ -71,7 +71,7 @@ public:
     char *
     GetGameName ()
     {
-        return GameOffset<100160>::Get<char *> (this);
+        return &GameOffset<100160>::Get<char> (this);
     }
 };
 

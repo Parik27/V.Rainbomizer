@@ -8,6 +8,7 @@
 
 #include "common/config.hh"
 #include "common/common.hh"
+#include "common/minhook.hh"
 #include "common/logger.hh"
 #include "common/mods.hh"
 #include "exceptions/exceptions_Mgr.hh"
@@ -225,13 +226,14 @@ class WeaponRandomizer
     InitialiseRandomWeaponsHook ()
     {
         // Hook to actually replace the weapons
-        RegisterJmpHook<15> ((void *) GAMEADDR (100083),
-                             CPedInventory_GiveWeapon2d8, RandomizeWeapon);
+        MinHookWrapper::RegisterHook ((void *) GAMEADDR (100083),
+                                      CPedInventory_GiveWeapon2d8,
+                                      RandomizeWeapon);
 
         // Hook to make the game make the ped equip the correct weapon.
-        RegisterJmpHook<15> ((void *) GAMEADDR (100082),
-                             SET_CURRENT_PED_WEAPON784,
-                             CorrectSetCurrentWeapon);
+        MinHookWrapper::RegisterHook ((void *) GAMEADDR (100082),
+                                      SET_CURRENT_PED_WEAPON784,
+                                      CorrectSetCurrentWeapon);
 
         // NOP JZ instruction to ensure that a weapon is always equipped by the
         // ped (weapons given by script only)

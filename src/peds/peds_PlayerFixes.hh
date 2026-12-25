@@ -64,9 +64,15 @@ class PedRandomizer_PlayerFixes
     static void
     CorrectPlayerObjIdx (CutSceneManager *mgr)
     {
-        CPed *          player = CPedFactory::Get ()->pPlayer;
-        CBaseModelInfo *model  = PedRandomizer_Compatibility::GetOriginalModel (
-            CPedFactory::Get ()->pPlayer);
+        CPed *player = CPedFactory::Get () ? CPedFactory::Get ()->pPlayer : nullptr;
+        if (!player)
+            {
+                CutSceneManager_InitPlayerObj (mgr);
+                return;
+            }
+
+        CBaseModelInfo *model
+            = PedRandomizer_Compatibility::GetOriginalModel (player);
 
         // Restore original model for this function and change it back after
         // done.
@@ -206,8 +212,8 @@ public:
 
         // Hook for cutscenes to properly get the object model to register for
         // the cutscene.
-        REGISTER_HOOK (100016,
-                       CorrectPlayerObjIdx, void, CutSceneManager *);
+        REGISTER_MH_HOOK (100016,
+                          CorrectPlayerObjIdx, void, CutSceneManager *);
 
         // Hook to reset the saved player model during saving to make sure
         // you don't get a random player on loading without Rainbomizer and

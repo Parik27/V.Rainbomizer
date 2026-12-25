@@ -13,7 +13,7 @@ public:
 
     CARGB *GetColours ()
     {
-        return GameOffset<100152>::Get<CARGB*>(this);
+        return &GameOffset<100152>::Get<CARGB> (this);
     }
 };
 

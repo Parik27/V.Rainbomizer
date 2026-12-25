@@ -110,7 +110,7 @@ PedRandomizer_AnimalFixes::FixLadderClimbAsAnimal ()
         0x66, 0x0f, 0x6e, 0xc0        // movd   xmm0,eax
     };
 
-    GameAddress<100005>::Nop (28);
+    GameAddressRange<100005, 100161>::Nop ();
     GameAddress<100005>::WriteMemoryRaw (xmm0_0p57, sizeof (xmm0_0p57), true);
 }
 

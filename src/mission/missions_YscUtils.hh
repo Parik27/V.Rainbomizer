@@ -92,7 +92,7 @@ public:
 
         static auto stack = std::make_unique<uint64_t[]> (STACK_SIZE);
         memset (stack.get (), 0, STACK_SIZE * 8);
-        thread.m_pStack               = stack.get ();
+        thread.GetStack ()            = stack.get ();
         thread.m_Context.m_nIp        = ip;
         thread.m_Context.m_nStackSize = STACK_SIZE;
         thread.m_Context.m_nState     = eScriptState::RUNNING;

@@ -1,7 +1,8 @@
-#include <map>
+#include <vector>
 #include <cstdint>
 
 #include <Utils.hh>
+#include <GameVersion.hh>
 
 #include <HSL.hh>
 #include <CARGB.hh>
@@ -10,38 +11,47 @@
 #include "common/events.hh"
 #include "common/config.hh"
 #include "common/common.hh"
-
-void (*CHud__SetHudColour) (int, int, int, int, int);
+#include "memory/GameAddress.hh"
 
 class HudRandomizer
 {
-    inline static std::map<uint32_t, CARGB> mHudCols;
+    inline static GameVariable<CARGB[235], 100024> sm_HudColours{};
+    inline static std::vector<CARGB>               sm_OrigHudCols;
 
     /*******************************************************/
-    static void
-    SetNewHudColour (int index, int r, int g, int b, int a)
+    static size_t
+    GetHudColourCount ()
     {
-        using Rainbomizer::HSL;
-
-        mHudCols[index] = CARGB (a, r, g, b);
-
-        HSL colour (CARGB (a, r, g, b));
-        colour.h = RandomFloat (360);
-        colour.s = RandomFloat (0.5, 1);
-        colour.l = RandomFloat (std::max (0.0f, colour.l - 0.25f),
-                                std::min (1.0f, colour.l + 0.25f));
-
-        CARGB newColour = colour.ToARGB ();
-
-        CHud__SetHudColour (index, newColour.r, newColour.g, newColour.b, a);
+        if (GameVersion::IsEnhanced ())
+            return 235;
+        return Rainbomizer::Logger::GetGameBuild () >= 2802 ? 234 : 223;
     }
 
     /*******************************************************/
     static void
-    RandomizeOnFade ()
+    RandomizeColours ()
     {
-        for (const auto &[idx, col] : mHudCols)
-            SetNewHudColour (idx, col.r, col.g, col.b, col.a);
+        using Rainbomizer::HSL;
+
+        CARGB *values = sm_HudColours.Get ();
+        size_t count  = GetHudColourCount ();
+
+        if (sm_OrigHudCols.empty ())
+            sm_OrigHudCols.assign (values, values + count);
+
+        for (size_t i = 0; i < sm_OrigHudCols.size (); i++)
+            {
+                const CARGB &orig = sm_OrigHudCols[i];
+                HSL          colour (orig);
+                colour.h = RandomFloat (360);
+                colour.s = RandomFloat (0.5, 1);
+                colour.l = RandomFloat (std::max (0.0f, colour.l - 0.25f),
+                                        std::min (1.0f, colour.l + 0.25f));
+
+                CARGB newColour = colour.ToARGB ();
+                newColour.a     = orig.a;
+                values[i]       = newColour;
+            }
     }
 
 public:
@@ -56,10 +66,7 @@ public:
         if (!Rainbomizer::Common::VerifyAndValidatePatterns ("HudRandomizer"))
             return;
 
-        // Hud Colours
-        RegisterHook ((void *) GAMEADDR (100024), CHud__SetHudColour,
-                      SetNewHudColour);
-
-        Rainbomizer::Events ().OnFade += RandomizeOnFade;
+        Rainbomizer::Events ().OnInit += [] (bool) { RandomizeColours (); };
+        Rainbomizer::Events ().OnFade += RandomizeColours;
     }
 } _cols;

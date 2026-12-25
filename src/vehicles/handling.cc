@@ -2,6 +2,7 @@
 #include <common/events.hh>
 #include <common/config.hh>
 #include <common/common.hh>
+#include <common/minhook.hh>
 #include "CHandlingDataMgr.hh"
 #include <common/parser.hh>
 
@@ -101,6 +102,7 @@ class HandlingRandomizer
 {
     inline static CHandlingDataRandomizer   sm_HandlingDataRandomizer;
     inline static SubHandlingDataRandomizer sm_SubHandlingDataRandomizer;
+    inline static bool                      sm_Randomizing = false;
 
     /*******************************************************/
     static void
@@ -175,6 +177,7 @@ class HandlingRandomizer
     static void
     RandomizeHandling ()
     {
+        sm_Randomizing = true;
         for (auto &i : CHandlingDataMgr::sm_Instance->pData)
             {
                 GetRandomizerForHandlingType (i).RandomizeObject (*i);
@@ -182,42 +185,31 @@ class HandlingRandomizer
 
                 i->InitValues ();
             }
+        sm_Randomizing = false;
     }
 
     /*******************************************************/
     template <auto &O>
-    static parTree *
-    AddRandomizationSamples (parManager *p1, fiStream *p2, parStructure *p3,
-                             CHandlingDataMgr *out, bool p5, void *p6)
+    static void
+    SampleAndInitValues (CHandlingData *data, bool unk)
     {
-        parTree *ret = O (p1, p2, p3, out, p5, p6);
-
-        for (auto &i : out->pData)
+        if (!sm_Randomizing)
             {
-                GetRandomizerForHandlingType (i).AddSample (*i);
-                HandleSubHandlingRandomization (i, true);
+                GetRandomizerForHandlingType (data).AddSample (*data);
+                HandleSubHandlingRandomization (data, true);
             }
 
-        return ret;
+        O (data, unk);
     }
 
     /*******************************************************/
     void
     InitialiseCollectSamplesHooks ()
     {
-
-        /* We need additional hooks here as opposed to just doing this in the
-         * randomization function because the values are post processed after
-         * being read from the parser, so there needs to be a hook that samples
-         * them before they're post processed */
-
-        REGISTER_HOOK (100076, AddRandomizationSamples, parTree *, parManager *,
-                       fiStream *, parStructure *, CHandlingDataMgr *, bool,
-                       void *);
-
-        REGISTER_HOOK (100077, AddRandomizationSamples, parTree *, parManager *,
-                       fiStream *, parStructure *, CHandlingDataMgr *, bool,
-                       void *);
+        /* Sample values in CHandlingData::InitValues before they (and their
+         * SubHandlingData entries) are post-processed. */
+        REGISTER_MH_HOOK (100138, SampleAndInitValues, void, CHandlingData *,
+                          bool);
     }
 
 public:

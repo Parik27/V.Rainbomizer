@@ -2,7 +2,7 @@
 #pragma once
 
 #include "memory/GameAddress.hh"
-#include <cstdint>
+#include "GameVersion.hh"
 #include <cstdint>
 #include <string>
 
@@ -355,18 +355,26 @@ public:
         return *(T *) (&GetGlobals ()[index]);
     }
 
+    uint64_t *&
+    GetStack ()
+    {
+        size_t off = GameVersion::IsEnhanced () ? 0xB8 : 0xB0;
+        return *reinterpret_cast<uint64_t **> (
+            reinterpret_cast<uint8_t *> (this) + off);
+    }
+
     template <typename T = uint64_t>
     inline T &
     GetStaticVariable (uint32_t index)
     {
-        return *(T *) (&m_pStack[index]);
+        return *(T *) (&GetStack ()[index]);
     }
 
     template <typename T = uint64_t>
     inline T &
     GetLocalVariable (uint32_t index)
     {
-        return *(T *) (&m_pStack[m_Context.m_nFrameSP + index]);
+        return *(T *) (&GetStack ()[m_Context.m_nFrameSP + index]);
     }
 
     static inline scrThread *&
@@ -378,14 +386,18 @@ public:
     const char *
     GetName ()
     {
-        // Hacky Compatibility for b2699+ builds which have additional field
-        // before script name to store the hash.
-        uint32_t scriptHash = *reinterpret_cast<uint32_t *> (m_ScriptName);
+        char *nameField = GameVersion::IsEnhanced ()
+                              ? reinterpret_cast<char *> (this) + 0x150
+                              : m_ScriptName;
+
+        // Hacky Compatibility for b2699+ / Enhanced builds which have
+        // additional field before script name to store the hash.
+        uint32_t scriptHash = *reinterpret_cast<uint32_t *> (nameField);
 
         if (scriptHash == m_Context.m_nScriptHash)
-            return &m_ScriptName[4];
+            return &nameField[4];
 
-        return m_ScriptName;
+        return nameField;
     }
 
     static bool
@@ -400,14 +412,14 @@ public:
     void
     Push64 (T value)
     {
-        m_pStack[m_Context.m_nSP++] = static_cast<uint64_t> (value);
+        GetStack ()[m_Context.m_nSP++] = static_cast<uint64_t> (value);
     }
 
     template <typename T = uint64_t>
     T
     Pop64 ()
     {
-        return m_pStack[m_Context.m_nSP--];
+        return GetStack ()[m_Context.m_nSP--];
     }
 
     GAME_ADDR_WRAPPER

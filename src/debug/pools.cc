@@ -253,23 +253,30 @@ class PoolsDebugInterface : public DebugInterface
 
     template <auto &CPool__Allocate>
     static void
-    RegisterPool (CPool<void> *pool)
+    RegisterPool (void *rawPool)
     {
         if (sm_Pools.size () == 0)
             {
                 sm_Pools.emplace_back ("colliders", GetCollidersUsage, true,
                                        true, true);
 
-                sm_Pools.emplace_back ("vehicle struct",
-                                       CPools::g_pVehicleStructPool, true, true,
-                                       true);
+                sm_Pools.emplace_back (
+                    "vehicle struct",
+                    [] () -> std::pair<int, int> {
+                        auto *p = CPools::GetVehicleStructPool ();
+                        if (!p)
+                            return {0, 0};
+                        return {p->GetCount (), p->m_nMaxElements};
+                    },
+                    true, true, true);
             }
 
-        if (pool->m_nMaxElements > 10 && s_PoolsNameMap.count (sm_LastPool))
+        auto *pool = CPools::ToLegacyLayout<void> (rawPool);
+        if (pool && pool->m_nMaxElements > 10 && s_PoolsNameMap.count (sm_LastPool))
             sm_Pools.emplace_back (s_PoolsNameMap[sm_LastPool], pool, true,
                                    true, true);
 
-        return CPool__Allocate (pool);
+        return CPool__Allocate (rawPool);
     }
 
 public:
@@ -285,7 +292,7 @@ public:
         REGISTER_MH_HOOK_BRANCH (100036, GetNextPoolName, uint32_t, void *,
                                  uint32_t, uint32_t);
 
-        REGISTER_MH_HOOK (100037, RegisterPool, void, CPool<void> *);
+        REGISTER_MH_HOOK (100037, RegisterPool, void, void *);
     }
 
 } inline g_PoolsDebugInterface;

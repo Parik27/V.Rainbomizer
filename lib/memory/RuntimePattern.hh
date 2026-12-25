@@ -4,11 +4,15 @@
 #include <vector>
 #include <cstdint>
 #include <array>
+#include <unordered_set>
+#include <unordered_map>
+#include <cstdio>
 
 namespace Rainbomizer {
 
 class RuntimePatternManager
 {
+public:
     struct RuntimePattern
     {
         struct Resolver
@@ -19,15 +23,11 @@ class RuntimePatternManager
                 RESOLVER_REL_REF,
                 RESOLVER_BRANCH,
                 RESOLVER_RVA
-            } type;
+            } type = RESOLVER_OFFSET;
 
-            union Data
-            {
-                int32_t offset;
-                int32_t nextInstOffset;
-            } data;
+            int32_t offset = 0;
         };
-        
+
         std::vector<uint8_t> bytes;
         std::vector<uint8_t> masks;
         std::vector<Resolver> resolvers;
@@ -35,9 +35,9 @@ class RuntimePatternManager
         RuntimePattern () = default;
         RuntimePattern (std::string_view sv);
 
-        bool Check (uint8_t* addr)
+        bool Check (const uint8_t *addr) const
         {
-            for (size_t i = 0; i < bytes.size (); i++)
+            for (size_t i = 0; i < bytes.size (); ++i)
                 {
                     if ((addr[i] & ~masks[i]) != bytes[i])
                         return false;
@@ -46,27 +46,33 @@ class RuntimePatternManager
             return true;
         }
 
-        uintptr_t Resolve (uintptr_t addr);
+        uintptr_t Resolve (uintptr_t addr) const;
     };
 
+private:
     struct RuntimePatternBucketEntry
     {
-        int id;
+        int id = 0;
         RuntimePattern pattern;
-        int32_t offset;
+        int32_t offset = 0;
         int matchIdx = 1;
         uintptr_t resolvedAddress = 0;
     };
 
     std::array<std::vector<RuntimePatternBucketEntry>, 257> PatternBuckets;
+    std::unordered_set<int> m_optionalIds;
+    std::unordered_map<int, uintptr_t> m_resolvedAddresses;
 
 public:
-
     void ResolvePatterns ();
-    void AddPattern (const RuntimePattern& pattern, int id, int matchIdx = 1);
+    void AddPattern (const RuntimePattern &pattern, int id, int matchIdx = 1);
 
-    void ReadFromFile (FILE* file);
+    void ReadFromFile (FILE *file);
     uintptr_t GetResolvedAddress (int id) const;
+
+    bool IsOptional (int id) const;
+    void SetOptional (int id, bool optional = true);
 };
 
 } // namespace Rainbomizer
+

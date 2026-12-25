@@ -33,7 +33,7 @@ class ExceptionHandler_Threads : public ExceptionHandler
                                                   + std::string (".stack.bin"),
                                               "w", "logs/threads/");
 
-        fwrite (thread->m_pStack, 8, thread->m_Context.m_nSP, f);
+        fwrite (thread->GetStack (), 8, thread->m_Context.m_nSP, f);
         fclose (f);
     }
 
@@ -75,7 +75,8 @@ class ExceptionHandler_Threads : public ExceptionHandler
 
                 // Frame Stack (top of the stack frame contains local
                 // variables)
-                uint64_t *FSP = &thread->m_pStack[thread->m_Context.m_nFrameSP];
+                uint64_t *FSP
+                    = &thread->GetStack ()[thread->m_Context.m_nFrameSP];
 
                 char stack[128] = {0};
                 for (int i = 0; i < 8; i++)
@@ -94,6 +95,6 @@ class ExceptionHandler_Threads : public ExceptionHandler
     }
 };
 
-REGISTER_HANDLER (ExceptionHandler_Threads)
+    //REGISTER_HANDLER (ExceptionHandler_Threads)
 
 } // namespace Rainbomizer

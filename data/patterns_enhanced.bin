@@ -1,0 +1,1356 @@
+id, 100001
+pattern, 0F 84 ? ? ? ? 48 8B 46 ? F6 80 ? ? ? ? 40 75
+offset, 0
+
+id, 100003
+pattern, E8 ? ? ? ? 48 8B 96 ? ? ? ? 48 83 C2 20 48 8B 06
+offset, 0
+
+id, 100006
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 8B 48 ? 0F B7 D1 81 FA DD 00 00 00
+offset, 0
+
+id, 100011
+pattern, 41 57 41 56 56 57 55 53 48 81 EC A8 00 00 00 45 89 CF
+offset, 0
+
+id, 100011
+pattern, E8 ? ? ? ? FF C7 0F B7 46 ? 39 C7 7C ? 31 F6 31 FF FF C3
+offset, 0
+branch, 0
+
+id, 100011
+pattern, E8 ? ? ? ? EB ? 48 89 E9 45 31 C0
+offset, 0
+branch, 0
+
+id, 100011
+pattern, E8 ? ? ? ? 80 3D ? ? ? ? 00 74 ? F6 86 ? ? ? ? 02
+offset, 0
+branch, 0
+
+id, 100013
+pattern, E8 ? ? ? ? 89 C7 3D FF FF 00 00 0F 84 ? ? ? ? 0F B7 05 ? ? ? ? 39 C7 0F 83 ? ? ? ? 44 0F B7 F7
+offset, 0
+
+id, 100017
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC 38 01 00 00 44 0F 29 BC 24 ? ? ? ? 44 0F 29 B4 24 ? ? ? ? 44 0F 29 AC 24 ? ? ? ? 44 0F 29 A4 24 ? ? ? ? 66 44 0F 7F 9C 24
+offset, 0
+
+id, 100019
+pattern, E8 ? ? ? ? 48 8D 0D ? ? ? ? 4C 89 FA E8 ? ? ? ? 49 8B 85
+offset, 0
+
+id, 100020
+pattern, 48 81 EC B8 00 00 00 44 0F 29 BC 24 ? ? ? ? 44 0F 29 B4 24 ? ? ? ? 44 0F 29 AC 24 ? ? ? ? 44 0F 29 64 24 ? 44 0F 29 5C 24 ? 44 0F 29 54 24 ? 44 0F 29 4C 24 ? 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 74 24 ? 48 8B 41
+offset, 0
+
+id, 100020
+pattern, E8 ? ? ? ? E9 ? ? ? ? 41 0F B6 B5
+offset, 0
+branch, 0
+
+id, 100021
+pattern, E8 ? ? ? ? 44 0F 28 43
+offset, 0
+branch, 0
+
+id, 100021
+pattern, E8 ? ? ? ? F3 0F 10 83 ? ? ? ? 0F 2E 84 24 ? ? ? ? 76
+offset, 0
+branch, 0
+
+id, 100021
+pattern, E8 ? ? ? ? 83 3D ? ? ? ? 01 0F 85 ? ? ? ? 0F B6 05 ? ? ? ? 0A 05 ? ? ? ? 0A 05 ? ? ? ? 0A 05 ? ? ? ? 0F 85 ? ? ? ? 48 8D 0D
+offset, 0
+branch, 0
+
+id, 100025
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC B8 00 00 00 44 0F 29 84 24 ? ? ? ? 0F 29 BC 24 ? ? ? ? 0F 29 B4 24 ? ? ? ? 4D 89 CE
+offset, 0
+
+id, 100025
+pattern, E8 ? ? ? ? 0F 28 B4 24 ? ? ? ? 0F 28 BC 24 ? ? ? ? 44 0F 28 84 24 ? ? ? ? 44 0F 28 8C 24 ? ? ? ? 44 0F 28 94 24 ? ? ? ? 44 0F 28 9C 24 ? ? ? ? 44 0F 28 A4 24 ? ? ? ? 44 0F 28 AC 24 ? ? ? ? 44 0F 28 B4 24 ? ? ? ? 44 0F 28 BC 24 ? ? ? ? 48 81 C4 88 02 00 00 C3
+offset, 0
+branch, 0
+
+id, 100026
+pattern, 56 57 48 83 EC 38 44 0F 29 44 24 ? 0F 29 7C 24 ? 0F 29 34 24 0F 57 C9
+offset, 0
+
+id, 100026
+pattern, E8 ? ? ? ? 0F 28 B4 24 ? ? ? ? 0F 28 BC 24 ? ? ? ? 44 0F 28 84 24 ? ? ? ? 44 0F 28 8C 24 ? ? ? ? 44 0F 28 94 24 ? ? ? ? 44 0F 28 9C 24 ? ? ? ? 48 81 C4 D0 02 00 00
+offset, 0
+branch, 0
+
+id, 100026
+pattern, E8 ? ? ? ? 48 83 C3 30 48 3B 1D
+offset, 0
+branch, 0
+
+id, 100029
+pattern, E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? C7 05 ? ? ? ? 01 00 00 00
+offset, 0
+
+id, 100030
+pattern, E8 ? ? ? ? C6 05 ? ? ? ? 01 E8 ? ? ? ? 48 8B 0D
+offset, 0
+
+id, 100032
+pattern, E8 ? ? ? ? 48 89 D9 B2 ? E8 ? ? ? ? 0F 29 74 24
+offset, 0
+
+id, 100033
+pattern, 56 57 55 53 48 83 EC 38 48 89 CE 48 8D 0D
+offset, 0
+
+id, 100033
+pattern, E8 ? ? ? ? 48 FF CE 48 83 C7 E8
+offset, 0
+branch, 0
+
+id, 100033
+pattern, E8 ? ? ? ? 48 8B 0D ? ? ? ? E8 ? ? ? ? 48 83 C3 18
+offset, 0
+branch, 0
+
+id, 100035
+pattern, E8 ? ? ? ? 41 BE FF 3F 00 00
+offset, 0
+
+id, 100037
+pattern, 56 57 48 83 EC 28 48 89 CE 48 63 51
+offset, 0
+
+id, 100043
+pattern, E8 ? ? ? ? C7 05 ? ? ? ? FA 00 00 00 E9
+offset, 0
+
+id, 100048
+pattern, E8 ? ? ? ? F2 41 0F 10 87 ? ? ? ? F3 41 0F 12 CC
+offset, 0
+
+id, 100049
+pattern, E8 ? ? ? ? F2 41 0F 10 87 ? ? ? ? F3 41 0F 12 C8
+offset, 0
+
+id, 100050
+pattern, E8 ? ? ? ? 83 78 ? 00 74 ? 0F 29 74 24 ? 48 8D 54 24 ? 48 89 C1
+offset, 0
+
+id, 100056
+pattern, E8 ? ? ? ? 48 89 C3 48 85 C0 75 ? 48 8B 0D
+offset, 0
+
+id, 100059
+pattern, 48 8D 54 24 68 89 F1 41 B8 01 00 00 00 45 31 C9 E8 ? ? ? ? 48 85 C0 75 59
+offset, 16
+
+id, 100060
+pattern, 48 8D 54 24 60 89 F9 41 B8 01 00 00 00 45 31 C9 E8 ? ? ? ? 48 85 C0 75 49
+offset, 16
+
+id, 100064
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 48 89 C6 48 83 3D ? ? ? ? 00
+offset, 0
+branch, 0
+
+id, 100064
+pattern, E8 ? ? ? ? 49 89 47 ? 48 85 C0 0F 84 ? ? ? ? 41 C6 87 ? ? ? ? FF
+offset, 0
+branch, 0
+
+id, 100064
+pattern, E8 ? ? ? ? 48 89 C7 48 85 C0 0F 84 ? ? ? ? 44 8B B4 24
+offset, 0
+branch, 0
+
+id, 100064
+pattern, E8 ? ? ? ? 48 83 C4 20 48 85 C0 0F 84 ? ? ? ? 49 89 C4
+offset, 0
+branch, 0
+
+id, 100065
+pattern, E8 ? ? ? ? 48 85 C0 74 ? F3 0F 10 05 ? ? ? ? F3 0F 11 40
+offset, 0
+branch, 0
+
+id, 100065
+pattern, E8 ? ? ? ? 41 BB FF FF FF FF 48 8B 5C 24 ? 41 89 FA
+offset, 0
+branch, 0
+
+id, 100065
+pattern, E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 49 89 C4 8B 10
+offset, 0
+branch, 0
+
+id, 100069
+pattern, E8 ? ? ? ? 84 C0 75 ? 48 8D 0D ? ? ? ? 48 89 EA
+offset, 0
+
+id, 100070
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 48 89 C7 84 DB
+offset, 0
+
+id, 100071
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC 78 49 89 D7 49 89 CC
+offset, 0
+
+id, 100071
+pattern, E8 ? ? ? ? 84 C0 74 ? 84 DB 74 ? 80 8E ? ? ? ? 04
+offset, 0
+branch, 0
+
+id, 100072
+pattern, E8 ? ? ? ? FF 05 ? ? ? ? 81 FF FF 00 00 00
+offset, 0
+
+id, 100073
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC 38 49 89 D5 48 8B 91
+offset, 0
+
+id, 100073
+pattern, E8 ? ? ? ? 84 C0 0F 84 ? ? ? ? 4C 39 2D
+offset, 0
+branch, 0
+
+id, 100073
+pattern, E8 ? ? ? ? 84 C0 74 ? 4C 39 35
+offset, 0
+branch, 0
+
+id, 100075
+pattern, 78 ? 31 C0 48 83 C4 50
+offset, 0
+
+id, 100078
+pattern, E8 ? ? ? ? 8B 4C 24 ? B8 FF FF 00 00
+offset, 0
+branch, 0
+
+id, 100079
+pattern, 56 57 53 48 81 EC 30 04 00 00 48 89 CE
+offset, 0
+
+id, 100079
+pattern, E8 ? ? ? ? 89 C7 3D FF FF 00 00 0F 84 ? ? ? ? 0F B7 05 ? ? ? ? 39 C7 0F 83 ? ? ? ? 0F B7 C7
+offset, 0
+branch, 0
+
+id, 100083
+pattern, E8 ? ? ? ? EB ? 80 3D ? ? ? ? 00 0F 84 ? ? ? ? 31 F6
+offset, 0
+branch, 0
+
+id, 100083
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 49 8B 8E ? ? ? ? 8B 15
+offset, 0
+branch, 0
+
+id, 100083
+pattern, E8 ? ? ? ? 4C 8B AC 24 ? ? ? ? 40 84 ED
+offset, 0
+branch, 0
+
+id, 100084
+pattern, 74 ? F6 87 ? ? ? ? 40 75 ? F6 87 ? ? ? ? 02
+offset, 0
+
+id, 100085
+pattern, E8 ? ? ? ? 41 BE FF 3F 00 00
+offset, 0
+
+id, 100091
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 83 EC 38 8B 2D ? ? ? ? 89 6C 24
+offset, 0
+
+id, 100094
+pattern, E8 ? ? ? ? 48 8B 8E ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 48 89 F1 31 D2
+offset, 0
+branch, 0
+
+id, 100094
+pattern, E8 ? ? ? ? EB ? 31 F6 4C 8D 05
+offset, 0
+branch, 0
+
+id, 100095
+pattern, E8 ? ? ? ? EB ? 80 3D ? ? ? ? 00 0F 84 ? ? ? ? 31 F6
+offset, 0
+branch, 0
+
+id, 100095
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 49 8B 8E ? ? ? ? 8B 15
+offset, 0
+branch, 0
+
+id, 100095
+pattern, E8 ? ? ? ? 4C 8B AC 24 ? ? ? ? 40 84 ED
+offset, 0
+branch, 0
+
+id, 100097
+pattern, 41 56 56 57 55 53 48 83 EC 20 85 D2 74
+offset, 0
+
+id, 100097
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 41 0F B6 8F
+offset, 0
+branch, 0
+
+id, 100098
+pattern, 44 0F B7 05 ? ? ? ? 4D 85 C0 74 ? 4C 8B 0D ? ? ? ? 31 D2 EB ? ? ? ? ? ? ? ? ? 48 FF C2
+offset, 0
+
+id, 100098
+pattern, E8 ? ? ? ? 48 85 C0 74 ? 48 8B 40 ? 83 78 ? 00
+offset, 0
+branch, 0
+
+id, 100098
+pattern, E8 ? ? ? ? 48 8B 8F ? ? ? ? 48 85 C9 74 ? F3 0F 10 91
+offset, 0
+branch, 0
+
+id, 100098
+pattern, E8 ? ? ? ? F7 86 ? ? ? ? 00 00 01 00
+offset, 0
+branch, 0
+
+id, 100103
+pattern, E8 ? ? ? ? 84 C0 74 ? 48 8D 8C 24 ? ? ? ? E8 ? ? ? ? 0F B7 C0
+offset, 0
+branch, 0
+
+id, 100103
+pattern, E8 ? ? ? ? 84 C0 74 ? 48 8D 74 24 ? 48 8D 54 24
+offset, 0
+branch, 0
+
+id, 100104
+pattern, E8 ? ? ? ? B1 01 E8 ? ? ? ? 48 89 F9 E8 ? ? ? ? 0F B7 C0
+offset, 0
+branch, 0
+
+id, 100104
+pattern, E8 ? ? ? ? E9 ? ? ? ? 0F 57 C0 0F 13 86
+offset, 0
+branch, 0
+
+id, 100104
+pattern, E8 ? ? ? ? C7 44 24 ? FF FF 00 00 C7 44 24 ? 47 6F A9 ED
+offset, 0
+branch, 0
+
+id, 100105
+pattern, E8 ? ? ? ? 48 89 F9 E8 ? ? ? ? 0F B7 C0 8B 8C 24
+offset, 0
+branch, 0
+
+id, 100105
+pattern, E8 ? ? ? ? 83 3E FF 75 ? 83 3E FF
+offset, 0
+branch, 0
+
+id, 100106
+pattern, E8 ? ? ? ? E9 ? ? ? ? 48 FF CB
+offset, 0
+branch, 0
+
+id, 100106
+pattern, E8 ? ? ? ? FF CD 66 66 66 2E 0F 1F 84 ? 00 00 00 00
+offset, 0
+branch, 0
+
+id, 100107
+pattern, 44 0F B7 15 ? ? ? ? 45 85 D2 74 ? 49 89 D0 4C 8B 1D
+offset, 0
+
+id, 100107
+pattern, E8 ? ? ? ? B8 00 00 00 E0 23 44 24 ? 0F B7 8C 24
+offset, 0
+branch, 0
+
+id, 100107
+pattern, E8 ? ? ? ? 0F B7 84 24 ? ? ? ? B9 00 00 00 E0 23 8C 24
+offset, 0
+branch, 0
+
+id, 100107
+pattern, E8 ? ? ? ? 0F B7 7C 24 ? 8D 87
+offset, 0
+branch, 0
+
+id, 100115
+pattern, E8 ? ? ? ? 41 BE FF 3F 00 00
+offset, 0
+branch, 0
+
+id, 100120
+pattern, 85 C9 0F 88 ? ? ? ? 41 89 C9 41 89 C8 49 C1 E8 08 0F B6 05 ? ? ? ?
+offset, 0
+
+id, 100121
+pattern, 56 57 48 83 EC 28 48 89 CF 48 8D 71 ? 8B 15
+offset, 0
+
+id, 100121
+pattern, E8 ? ? ? ? 41 89 C6 89 07 48 8D 4C 24 ? E8 ? ? ? ? 44 03 3D ? ? ? ? 48 8D 0D ? ? ? ? 44 89 FA 41 B8 10 00 00 00 E8 ? ? ? ? B8 FF FF C7 FF
+offset, 0
+branch, 0
+
+id, 100121
+pattern, E8 ? ? ? ? 41 89 07 49 83 C7 08
+offset, 0
+branch, 0
+
+id, 100121
+pattern, E8 ? ? ? ? 89 46 ? 48 89 F0 48 83 C4 60
+offset, 0
+branch, 0
+
+id, 100126
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC D8 00 00 00 44 88 4C 24
+offset, 0
+
+id, 100126
+pattern, E8 ? ? ? ? 0F B7 86 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 8B 8E ? ? ? ? 31 FF
+offset, 0
+branch, 0
+
+id, 100129
+pattern, 8D 42 ? 83 F8 FD 77 ? 41 89 D1
+offset, 0
+
+id, 100129
+pattern, E8 ? ? ? ? 48 63 4C 24 ? 8D 51 ? 89 54 24 ? 48 89 44 ? ? 48 FF C7 41 0F B6 07
+offset, 0
+branch, 0
+
+id, 100129
+pattern, E8 ? ? ? ? 44 8B 5C 24 ? 4C 8B 54 24
+offset, 0
+branch, 0
+
+id, 100135
+pattern, 56 48 83 EC 20 48 85 C9 74 ? 48 89 CE 8B 05
+offset, 0
+
+id, 100135
+pattern, E8 ? ? ? ? 48 C7 46 ? 00 00 00 00 C7 46 ? 00 00 00 00 C6 06 01 48 83 C4 20
+offset, 0
+branch, 0
+
+id, 100136
+pattern, E8 ? ? ? ? 49 89 C4 89 F2
+offset, 0
+branch, 0
+
+id, 100136
+pattern, E8 ? ? ? ? 48 89 86 ? ? ? ? C7 00 00 00 00 00
+offset, 0
+branch, 0
+
+id, 100138
+pattern, 56 57 53 48 83 EC 30 0F 29 74 24 ? 48 89 CE 0F B7 05
+offset, 0
+
+id, 100138
+pattern, E8 ? ? ? ? 48 8B 05 ? ? ? ? 48 8B 0C ? 66 83 B9 ? ? ? ? 00
+offset, 0
+branch, 0
+
+id, 100139
+pattern, E8 ? ? ? ? 49 8B 8D ? ? ? ? 48 85 C9 0F 84 ? ? ? ? 31 D2
+offset, 0
+branch, 0
+
+id, 100139
+pattern, E8 ? ? ? ? 66 83 BF ? ? ? ? 00 74 ? 31 C0
+offset, 0
+branch, 0
+
+id, 100139
+pattern, E8 ? ? ? ? 48 8B 8E ? ? ? ? 48 8B 41 ? 48 8B 80 ? ? ? ? 48 85 C0 74 ? 8B 91
+offset, 0
+branch, 0
+
+id, 100147
+pattern, E8 ? ? ? ? 48 8B 0D ? ? ? ? E8 ? ? ? ? 84 C0 74 ? 48 8B 35 ? ? ? ? 48 85 F6 74 ? 48 89 F1 E8 ? ? ? ? 48 89 F1 E8 ? ? ? ? 48 C7 05 ? ? ? ? 00 00 00 00 FF 47
+offset, 0
+branch, 0
+
+id, 100147
+pattern, E8 ? ? ? ? 31 DB E9 ? ? ? ? 48 8D 15
+offset, 0
+branch, 0
+
+id, 100147
+pattern, E8 ? ? ? ? 49 8B 4E ? 48 8D 15
+offset, 0
+branch, 0
+
+id, 100148
+pattern, E8 ? ? ? ? 48 8B 0D ? ? ? ? 66 83 7C 24 ? 00
+offset, 0
+branch, 0
+
+id, 100148
+pattern, E8 ? ? ? ? 48 89 D9 E8 ? ? ? ? 48 89 C3 C6 44 24 ? 01
+offset, 0
+branch, 0
+
+id, 100148
+pattern, E8 ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 49 89 46
+offset, 0
+branch, 0
+
+id, 100148
+pattern, E8 ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 48 89 46 ? 48 89 F9 E8 ? ? ? ? 48 8B 4E ? 48 8D 15 ? ? ? ? 41 B0 01 E8 ? ? ? ? 0F B6 C0 89 46 ? 48 8B 4E ? 48 8D 15 ? ? ? ? 41 B0 01 E8 ? ? ? ? 0F B6 C0 89 46 ? 48 B8 01 01 04 01 FF FF 01 01
+offset, 0
+branch, 0
+
+id, 100149
+pattern, 41 56 56 57 53 48 83 EC 58 89 CF
+offset, 0
+
+id, 100110
+pattern, 48 83 3D ? ? ? ? 00 0F 84 ? ? ? ? 8B 15
+offset, 0
+offset, 3
+rel_ref, 5
+
+id, 100110
+pattern, 48 8D 35 ? ? ? ? 4C 8D 3D ? ? ? ? 4C 8D 25 ? ? ? ? 4C 8D 2D ? ? ? ? 48 8D 1D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100110
+pattern, 48 8D 15 ? ? ? ? 49 89 D8 4D 89 F1
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100113
+pattern, 48 8D 05 ? ? ? ? 0F B6 4C ? ? 84 C9 74 ? 0F 1F 84 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100113
+pattern, C6 05 ? ? ? ? 01 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05 ? ? ? ? 0F 11 05 ? ? ? ? 0F 28 05
+offset, 0
+offset, 2
+rel_ref, 5
+
+id, 100113
+pattern, 48 8D 05 ? ? ? ? 0F B6 4C ? ? 84 C9 74 ? 90
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100113
+pattern, 48 8D 05 ? ? ? ? 0F B6 4C ? ? 84 C9 74 ? 66 66 2E 0F 1F 84 ? 00 00 00 00 0F B6 C9 48 8B 9C
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100113
+pattern, 48 8D 05 ? ? ? ? 0F B6 4C ? ? 84 C9 74 ? 66 90
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100109
+pattern, 4C 8B 3D ? ? ? ? 48 89 B0
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100109
+pattern, 48 89 35 ? ? ? ? C6 80 ? ? ? ? 01
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100109
+pattern, 4C 89 3D ? ? ? ? 4D 85 E4
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100117
+pattern, 48 8B 05 ? ? ? ? 8B 68 ? C1 E5 02
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100117
+pattern, 48 8B 05 ? ? ? ? 8B 48 ? C1 E1 02
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100117
+pattern, 48 89 3D ? ? ? ? 48 83 C4 38
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100117
+pattern, 48 8B 0D ? ? ? ? E8 ? ? ? ? 48 8B 86 ? ? ? ? 48 C7 00 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100117
+pattern, 48 8B 35 ? ? ? ? 48 85 F6 74 ? 48 89 F1 E8 ? ? ? ? 48 89 F1 E8 ? ? ? ? 48 8B 05
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100137
+pattern, 48 8B 0D ? ? ? ? 48 8B 04 ? 48 89 86
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100137
+pattern, 48 8B 15 ? ? ? ? 48 8B 04 ? 48 85 C0 74 ? 8B 40
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100137
+pattern, 4C 8B 15 ? ? ? ? 31 C9 66 66 66 66 66 2E 0F 1F 84 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100119
+pattern, 48 8B 05 ? ? ? ? 48 8B 04 ? 48 8B 18
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100119
+pattern, 48 8B 05 ? ? ? ? 48 8B 04 ? 8B 48 ? BA D7 EC C2 F9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100119
+pattern, 48 8B 05 ? ? ? ? 48 8B 04 ? 8B 48 ? BA 44 CE 97 F3
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100119
+pattern, 4C 8B 15 ? ? ? ? 49 8B 32 44 8B 4E ? 41 39 C1 75 ? 48 83 7E ? 00 75 ? EB ? 8B 05 ? ? ? ? 65 48 8B 0C 25 ? ? ? ? 48 8B 04 ? 48 8B 80 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? C7 40 ? 01 00 00 00 E9 ? ? ? ? B9 01 00 00 00 66 66 66 2E 0F 1F 84 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100142
+pattern, 48 8B 0D ? ? ? ? 48 C1 E0 03 48 03 41 ? 48 8B 10
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100142
+pattern, 48 8B 0D ? ? ? ? 48 C1 E0 03 48 03 41 ? 48 8B 08 48 85 C9 74 ? 49 8B 47
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100142
+pattern, 48 8B 0D ? ? ? ? 41 89 F8 E8
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100142
+pattern, 48 8B 0D ? ? ? ? 48 C1 E0 03 48 03 41 ? 48 8B 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100142
+pattern, 48 8B 0D ? ? ? ? E8 ? ? ? ? 83 F8 FF B9 FF 01 00 00 0F 45 C8 41 0F B7 46
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100038
+pattern, 48 8B 0D ? ? ? ? 49 8B 5E
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100038
+pattern, 48 8B 0D ? ? ? ? 45 31 C0 E8 ? ? ? ? 48 89 D9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100038
+pattern, 48 8B 0D ? ? ? ? 48 8B 49 ? 48 8B 49 ? 48 8B 0C ? 48 85 C9 74 ? 48 8B 01
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100038
+pattern, 48 8B 0D ? ? ? ? 48 8B 86 ? ? ? ? 0F B7 50 ? 45 31 C0 E8 ? ? ? ? 48 8B 8E ? ? ? ? 48 85 C9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100038
+pattern, 48 8B 0D ? ? ? ? C6 44 24 ? 00 48 C7 44 24 ? 00 00 00 00 45 31 C0 45 31 C9 E8 ? ? ? ? 48 8B 0D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100090
+pattern, 48 8B 05 ? ? ? ? 48 8B 68 ? 48 85 ED 0F 84
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100090
+pattern, 48 8B 05 ? ? ? ? 48 8B 40 ? 48 85 C0 0F 84 ? ? ? ? 8B 88
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100090
+pattern, 48 8B 05 ? ? ? ? 48 8B 40 ? 48 8B 40 ? 48 8B 88 ? ? ? ? 49 89 4C 24
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100090
+pattern, 48 8B 05 ? ? ? ? 48 8B 40 ? 48 85 C0 0F 84 ? ? ? ? 0F 28 80 ? ? ? ? F3 0F 59 C9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100090
+pattern, 48 8B 05 ? ? ? ? 48 83 78 ? 00 0F 84 ? ? ? ? 49 89 FA
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100131
+pattern, 48 63 3D ? ? ? ? 42 0F B7 44
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100131
+pattern, 4C 63 15 ? ? ? ? 45 8D 42
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100131
+pattern, 89 15 ? ? ? ? 4C 89 05 ? ? ? ? 48 8B 49
+offset, 0
+offset, 2
+rel_ref, 4
+
+id, 100131
+pattern, 83 3D ? ? ? ? 00 7E ? BE 07 00 00 00
+offset, 0
+offset, 2
+rel_ref, 5
+
+id, 100131
+pattern, 48 63 05 ? ? ? ? 48 83 C6 08 48 39 C3
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100132
+pattern, 4C 8B 0D ? ? ? ? 83 FF 10
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100132
+pattern, 48 8B 05 ? ? ? ? 48 8D 44 ? ? 48 0F 45 C1
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100132
+pattern, 48 8B 2D ? ? ? ? 48 63 DB
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100132
+pattern, 48 8B 3D ? ? ? ? 48 C1 E2 05
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100132
+pattern, 4C 89 05 ? ? ? ? 48 8B 49
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100140
+pattern, 48 8B 35 ? ? ? ? 48 85 F6 74 ? 4C 8D 74 24
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100141
+pattern, 48 C7 05 ? ? ? ? 00 00 00 00 C7 05 ? ? ? ? 00 00 00 00 48 8D 0D ? ? ? ? E8 ? ? ? ? 8B 05 ? ? ? ? 65 48 8B 0C 25 ? ? ? ? 48 8B 04 ? 80 B8 ? ? ? ? 00 75 ? E8 ? ? ? ? 8B 05 ? ? ? ? 65 48 8B 0C 25 ? ? ? ? 48 8B 04 ? 48 8B 88 ? ? ? ? 48 85 C9 74 ? 48 8B 15 ? ? ? ? 48 85 D2 74 ? 44 8B 05
+offset, 0
+offset, 3
+rel_ref, 8
+
+id, 100141
+pattern, 48 8D 15 ? ? ? ? 48 89 C1 E8 ? ? ? ? 48 89 35
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100141
+pattern, 48 8D 05 ? ? ? ? 48 89 44 24 ? 48 C7 44 24 ? 00 00 00 00 66 C7 44 24 ? 00 00 48 8D 15
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100141
+pattern, 48 8B 15 ? ? ? ? E8 ? ? ? ? 48 C7 05 ? ? ? ? 00 00 00 00 C7 05 ? ? ? ? 00 00 00 00 48 83 3D ? ? ? ? 00 74
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100101
+pattern, 48 8B 0D ? ? ? ? 48 85 C9 0F 84 ? ? ? ? 48 98 48 0F AF 05 ? ? ? ? 48 8B 04 ? 48 85 C0 0F 84 ? ? ? ? 44 8B 68
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100101
+pattern, 48 8B 0D ? ? ? ? 48 85 C9 0F 84 ? ? ? ? 48 98 48 0F AF 05 ? ? ? ? 48 8B 04 ? E9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100101
+pattern, 48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 98 48 0F AF 05 ? ? ? ? 48 8B 1C ? EB ? 31 DB 48 8B 83
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100101
+pattern, 48 8B 0D ? ? ? ? 48 8B 04 ? 48 8B 80 ? ? ? ? 8B 88
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100101
+pattern, 48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 98 48 0F AF 05 ? ? ? ? 48 8B 04 ? EB ? 31 C0 48 89 44 24
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100102
+pattern, 48 8D 0D ? ? ? ? 31 F6 31 D2 41 B0 01 E8 ? ? ? ? 84 C0 0F 84 ? ? ? ? 83 FF 03
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100102
+pattern, 48 8D 0D ? ? ? ? E8 ? ? ? ? 84 C0 74 ? C0 EB 02
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100102
+pattern, 48 8D 0D ? ? ? ? 48 89 EA E8 ? ? ? ? 48 8B 46 ? 48 8B A8 ? ? ? ? 8B 5C 24 ? 48 8B 05 ? ? ? ? 48 63 CB 0F B6 04 ? C0 F8 07 F6 D0 48 0F BE C0 48 63 15 ? ? ? ? 48 0F AF D1 48 03 15 ? ? ? ? 48 21 C2 F0 FF 42 ? 48 63 7D ? 48 83 FF FF 74 ? 48 8B 05 ? ? ? ? 0F B6 04 ? C0 F8 07 F6 D0 48 0F BE C0 48 63 0D ? ? ? ? 48 0F AF CF 48 03 0D ? ? ? ? 48 21 C1 B8 FF FF FF FF F0 0F C1 41 ? FF C8 85 C0 7F ? 8B 15 ? ? ? ? 01 FA 48 8D 0D ? ? ? ? E8 ? ? ? ? 84 C0 75 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 89 FA FF 50 ? 89 5D ? B0 01 40 B7 01 41 83 FC FF
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100102
+pattern, 48 8D 0D ? ? ? ? 48 89 EA E8 ? ? ? ? 48 8B 46 ? 48 8B A8 ? ? ? ? 48 8B 05 ? ? ? ? 49 63 CC
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100102
+pattern, 48 8D 0D ? ? ? ? 48 89 EA E8 ? ? ? ? 48 8B 46 ? 48 8B A8 ? ? ? ? 8B 5C 24 ? 48 8B 05 ? ? ? ? 48 63 CB 0F B6 04 ? C0 F8 07 F6 D0 48 0F BE C0 48 63 15 ? ? ? ? 48 0F AF D1 48 03 15 ? ? ? ? 48 21 C2 F0 FF 42 ? 48 63 7D ? 48 83 FF FF 74 ? 48 8B 05 ? ? ? ? 0F B6 04 ? C0 F8 07 F6 D0 48 0F BE C0 48 63 0D ? ? ? ? 48 0F AF CF 48 03 0D ? ? ? ? 48 21 C1 B8 FF FF FF FF F0 0F C1 41 ? FF C8 85 C0 7F ? 8B 15 ? ? ? ? 01 FA 48 8D 0D ? ? ? ? E8 ? ? ? ? 84 C0 75 ? 48 8B 05 ? ? ? ? 48 8D 0D ? ? ? ? 89 FA FF 50 ? 89 5D ? B0 01 40 B7 01 41 83 FF FF
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100134
+pattern, 48 8D 0D ? ? ? ? 31 D2 E8 ? ? ? ? 8B 05 ? ? ? ? 65 48 8B 0C 25 ? ? ? ? 48 8B 04 ? 80 B8 ? ? ? ? 00 75 ? E8 ? ? ? ? 48 8B 05
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100134
+pattern, 48 8D 0D ? ? ? ? 31 D2 E8 ? ? ? ? 48 8B 05 ? ? ? ? F3 0F 10 80 ? ? ? ? B2 01 E8 ? ? ? ? E8
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100134
+pattern, 48 8D 0D ? ? ? ? 48 89 FA 0F 28 D6 E8
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100134
+pattern, 48 8D 0D ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? 48 8B 05 ? ? ? ? 8B B8
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100134
+pattern, 48 8D 0D ? ? ? ? 89 F2 E8 ? ? ? ? 88 5C 24
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100130
+pattern, 48 8D 0D ? ? ? ? 48 8D 54 24 ? E8 ? ? ? ? F3 0F 10 0D ? ? ? ? F3 0F 5C C8 F3 0F 59 CE
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100130
+pattern, 48 8D 0D ? ? ? ? 48 8D 94 24 ? ? ? ? E8 ? ? ? ? F3 0F 10 0D ? ? ? ? F3 0F 5C C8 F3 0F 59 CE F3 0F 58 C8 F3 0F 11 8F
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100130
+pattern, 48 8D 0D ? ? ? ? 48 8D 54 24 ? E8 ? ? ? ? 0F 28 F0 48 89 F9
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100130
+pattern, 48 8D 0D ? ? ? ? 48 8D 94 24 ? ? ? ? E8 ? ? ? ? F3 0F 10 8B
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100130
+pattern, 48 8D 0D ? ? ? ? 31 D2 E8 ? ? ? ? C7 05 ? ? ? ? FF FF FF FF C6 05 ? ? ? ? 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100123
+pattern, 48 8D 0D ? ? ? ? 48 8D 54 24 ? E8 ? ? ? ? 48 89 C1 31 D2 E8 ? ? ? ? E8 ? ? ? ? 89 C0 48 69 C0 B0 01 00 00 48 8D 35
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100123
+pattern, 48 8D 0D ? ? ? ? 48 8D 54 24 ? E8 ? ? ? ? 48 89 C1 31 D2 E8 ? ? ? ? E8 ? ? ? ? 89 C0 48 69 C0 B0 01 00 00 48 8D 3D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100123
+pattern, 48 8D 0D ? ? ? ? 48 8D 15 ? ? ? ? E8 ? ? ? ? 48 89 44 24 ? 48 C7 44 24 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100123
+pattern, 48 8D 0D ? ? ? ? BA 10 00 00 00 E8 ? ? ? ? 84 C0 0F 84 ? ? ? ? E8
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100123
+pattern, 48 8D 0D ? ? ? ? 48 89 DA E8 ? ? ? ? 48 8D 1D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100034
+pattern, E8 ? ? ? ? 88 44 24 2E
+offset, 0
+
+id, 100127
+pattern, 48 6B D0 ? 8B 44 24 28
+offset, 3
+
+id, 100066
+pattern, 41 57 41 56 41 55 41 54 56 57 55 53 48 81 EC 58 03 00 00 44 89 44 24 34
+offset, 0
+
+id, 100067
+pattern, 41 57 41 56 41 54 56 57 55 53 48 81 EC 80 04 00 00 4D 89 CE
+offset, 0
+
+id, 100031
+pattern, E8 ? ? ? ? 8B 0D ? ? ? ? 65 48 8B 14 25 ? ? ? ? 48 8B 0C CA 4C 89 A1 A0 07 00 00
+offset, 0
+
+id, 100151
+pattern, E8 ? ? ? ? 83 78 20 02
+offset, 0
+branch, 0
+
+id, 100112
+pattern, E8 ? ? ? ? 8B 0D ? ? ? ? 65 48 8B 14 25 ? ? ? ? 48 8B 0C CA 4C 89 A1 A0 07 00 00
+offset, 0
+branch, 0
+
+id, 100111
+pattern, 4C 8D 3D ? ? ? ? 4C 8D 25 ? ? ? ? 4C 8D 2D ? ? ? ? 48 8D 1D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100111
+pattern, 4C 8D 3D ? ? ? ? 4C 8D 25 ? ? ? ? 4C 8D 2D ? ? ? ? 48 8D 3D ? ? ? ? 31 ED
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100111
+pattern, 48 8D 05 ? ? ? ? 41 C7 04 ? 00 00 00 00 43 C7 04 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100111
+pattern, 4C 8D 3D ? ? ? ? 4C 8D 25 ? ? ? ? 4C 8D 2D ? ? ? ? 48 8D 1D
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100111
+pattern, 4C 8D 3D ? ? ? ? 4C 8D 25 ? ? ? ? 4C 8D 2D ? ? ? ? 48 8D 3D ? ? ? ? 31 ED
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100111
+pattern, 48 8D 05 ? ? ? ? 41 C7 04 ? 00 00 00 00 43 C7 04 ? 00 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100063
+pattern, 48 8D 0D ? ? ? ? 44 89 E2 41 B8 09 00 00 00
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100063
+pattern, 48 8D 0D ? ? ? ? 41 B8 32 00 00 00 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 48 89 5C 24
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100063
+pattern, 48 8D 0D ? ? ? ? 41 B8 11 00 00 00 E8 ? ? ? ? 48 85 C0 0F 84
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100063
+pattern, 48 8D 0D ? ? ? ? BA AF C9 18 20 41 B8 1A 00 00 00 E8 ? ? ? ? 48 85 C0 0F 84 ? ? ? ? 0F B6 48 ? 48 83 F9 0E 0F 87 ? ? ? ? 4C 8D 05 ? ? ? ? 48 8D 15 ? ? ? ? 48 63 0C ? 48 01 D1 FF E1 4D 8D 87
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100063
+pattern, 48 8D 0D ? ? ? ? BA 04 72 3C 77
+offset, 0
+offset, 3
+rel_ref, 4
+
+id, 100086
+pattern, E8 ? ? ? ? 48 8B 46 10 48 83 C4 20
+
+id, 100158
+pattern, 0f 84 ? ? ? ? ? 8b 94 ? ? ? ? ? ? 89 f0 ? 89 e9 e8 ? ? ? ?
+offset, 10
+
+id, 100057
+pattern, E8 ? ? ? ? 48 39 F3 74 ? 4C 8B 44 24
+offset, 0
+
+id, 100133
+pattern, 48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 48 C7 05 ? ? ? ? 00 00 00 00 C7 05 ? ? ? ? 00 00 00 00 45 85 E4
+offset, 3
+rel_ref, 4
+
+id, 100150
+pattern, ? 8d 15 ? ? ? ? ? b9 e9 b2 ee 20 fe a2 1a dc
+offset, 3
+rel_ref, 4
+
+id, 100154
+pattern, 41 56 56 57 55 53 48 81 EC B0 00 00 00 44 0F 29 8C 24 ? ? ? ? 44 0F 29 84 24 ? ? ? ? 0F 29 BC 24 ? ? ? ? 0F 29 74 24 ? 44 89 CF
+offset, 0
+
+id, 100074
+pattern, 75 ? ? 89 f9 ? 89 c2 ? b0 01 ? 89 f1 e8 ? ? ? ?
+offset, 0
+
+id, 100152
+pattern, ? 89 9c ? ? ? ? ? ? 0f b6 94 ? ? ? ? ? f6 c2 10 74 ? ? 89 b4 ? ? ? ? ?
+offset, 26
+
+id, 100053
+pattern, 89 CB 48 8D 0D ? ? ? ? E8 ? ? ? ? 80 3D ? ? ? ? 00 0F 84 ? ? ? ? 80 3D ? ? ? ? 00 0F 85 ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 84 C0 0F 85 ? ? ? ? 38 1D
+offset, -101
+
+id, 100000
+pattern, 75 ? ? 8b ? ? ? ? ? ? 85 c0 74 ? 80 78 0f 00 75 ?
+offset, 18
+
+id, 100002
+pattern, 0f 28 0d ? ? ? ? 0f 29 ? ? 0f 29 ? ? ? 89 f1 31 d2 ? 31 c0 e8 ? ? ? ?
+offset, 23
+
+id, 100005
+pattern, 80 C2 FD 80 FA FE 72 ? 48 85 C9 74 ? F3 0F 10 59 64 F3 0F 5C 59 40 F3 0F 58 C3
+offset, 13
+
+id, 100161
+pattern, 80 C2 FD 80 FA FE 72 ? 48 85 C9 74 ? F3 0F 10 59 64 F3 0F 5C 59 40 F3 0F 58 C3
+offset, 27
+
+id, 100007
+pattern, 80 ? ? 00 74 ? ? 84 f6 75 ? b9 50 00 00 00 e8 ? ? ? ?
+offset, 4
+
+id, 100008
+pattern, e8 ? ? ? ? eb ? ? 88 ? ? ? ? 88 ? ? ? ? 8d ? ? ? ? 89 ? ? 89 ? ? 89 ? e8 ? ? ? ?
+offset, 0
+
+id, 100010
+pattern, e8 ? ? ? ? eb ? ? 88 ? ? ? ? 88 ? ? ? ? 8d ? ? ? ? 89 ? ? 89 ? ? 89 ? e8 ? ? ? ?
+offset, 31
+
+id, 100009
+pattern, ? 85 c0 75 ? ? 8d ? ? ? ? ? ? 89 e9 ? b0 01 e8 ? ? ? ?
+offset, 18
+branch
+
+id, 100022
+optional
+
+id, 100087
+pattern, 48 8B BF ? ? ? ? 41 83 FE 02 0F 84 ? ? ? ? 41 83 FE 01
+offset, 3
+
+id, 100088
+pattern, 48 8B 85 ? ? ? ? 81 A0 ? ? ? ? FF FD FF FF 8B 05
+offset, 3
+
+id, 100089
+pattern, 48 8B 85 ? ? ? ? 81 A0 ? ? ? ? FF FD FF FF 8B 05
+offset, 9
+
+id, 100092
+pattern, 41 F6 87 ? ? ? ? 40 74 ? 49 83 BF ? ? ? ? 00 74 ? 48 89 F1 BA 0C 00 00 00 E9
+offset, 13
+
+id, 100093
+pattern, 44 89 B7 ? ? ? ? 48 85 F6 74 ? 45 84 FF 75 ? 48 8B 06 48 89 F1 44 89 F2 FF 90 28 02 00 00
+offset, 3
+
+id, 100108
+pattern, 48 83 EC 38 48 8B 0D ? ? ? ? 48 85 C9 74 ? E8 ? ? ? ? 48 C7 05 ? ? ? ? 00 00 00 00 C7 05 ? ? ? ? 00 00 00 00 66 83 3D
+offset, 7
+rel_ref, 4
+offset, -64
+
+id, 100122
+pattern, 48 83 EC 28 E8 ? ? ? ? 48 85 C0 75 ? 8B 05 ? ? ? ? 65 48 8B 0C 25 58 00 00 00 48 8B 04 C1 80 B8 ? ? ? ? 00
+offset, 4
+branch
+
+id, 100124
+pattern, 80 BE ? ? 00 00 00 0F 84 ? ? ? ? 44 8B 35 ? ? ? ? 83 3D ? ? ? ? 00 0F 85
+offset, 16
+rel_ref, 4
+
+id, 100125
+pattern, 48 8D 0D ? ? ? ? 48 89 DA 41 B8 06 00 00 00 E8 ? ? ? ? 84 C0 0F 85 ? ? ? ? 48 8D 0D ? ? ? ? 48 89 DA 41 B8 06 00 00 00 41 B9 02 00 00 00 E8
+offset, 16
+branch
+
+id, 100146
+pattern, 0F B6 C0 89 05 ? ? ? ? 48 8D 0D ? ? ? ? E8 ? ? ? ? 48 8D 0D ? ? ? ? 31 D2
+offset, 12
+rel_ref, 4
+
+id, 100159
+pattern, 8B 8F ? ? 00 00 E8 ? ? ? ? 48 89 86 B0 12 00 00 8B 8F ? ? 00 00 E8
+offset, 2
+
+id, 100160
+pattern, 48 8D 8B ? ? ? ? 48 8D 35 ? ? ? ? 4C 8D 4C 24 ? BA 0C 00 00 00 49 89 F0 E8
+offset, 3
+
+id, 100014
+pattern, C6 44 24 20 00 4C 8D 44 24 40 4C 8D 4C 24 48 48 89 C1 31 D2 E8 ? ? ? ? 90 48 83 C4 50 5B 5D 5F 5E 41 5E
+offset, 20
+
+id, 100015
+pattern, C0 24 E0 31 FF FF FF FF 64 D0 6A 7F 00 00 00 00
+offset, 0
+
+id, 100018
+pattern, 80 78 09 00 74 ? 45 84 F6 75 ? B9 30 00 00 00 E8
+offset, 4
+
+id, 100068
+pattern, 48 89 D9 89 C2 41 89 E8 41 89 F1 E8 ? ? ? ? 90 48 83 C4 38 5B 5D 5F 5E C3
+offset, 11
+
+id, 100080
+pattern, 8B 4C 24 ? EB ? 31 C9 89 8E ? ? 00 00 49 8B 06 48 85 C0 0F 84 ? ? ? ? 80 78 28 04
+offset, 8
+
+id, 100081
+pattern, 48 8B 41 30 66 83 78 18 FF 0F 84 ? ? ? ? 45 89 CF 45 89 C4 44 0F 28 C1 49 89 CD 8B 81 ? ? 00 00
+offset, -98
+
+id, 100082
+pattern, 41 F6 84 24 4B 14 00 00 40 0F 94 C0 49 83 BC 24 30 15 00 00 00
+offset, -196
+
+id, 100036
+pattern, BA 67 EE CC F8 41 B8 10 00 00 00 E8 ? ? ? ?
+offset, 11
+
+id, 100039
+pattern, 48 63 87 ? ? ? ? 3B 87 ? ? ? ? 0F 8D ? ? ? ? 48 8B 8F ? ? ? ?
+offset, 3
+
+id, 100040
+pattern, 48 63 87 ? ? ? ? 3B 87 ? ? ? ? 0F 8D ? ? ? ? 48 8B 8F ? ? ? ?
+offset, 9
+
+id, 100051
+pattern, C6 05 ? ? ? ? 00 48 8B 05 ? ? ? ? 66 42 83 7C 30 10 00 4C 8D 0D ? ? ? ? 74 05 4E 8B 4C 30 08 45 84 ED 74 12 48 8D 0D ? ? ? ? 4C 89 CA E8
+offset, 50
+
+id, 100052
+pattern, 41 80 F5 01 66 42 83 7C 30 10 00 4C 8D 0D ? ? ? ? 74 05 4E 8B 4C 30 08 45 84 ED 74 12 48 8D 0D ? ? ? ? 4C 89 CA E8
+offset, 40
+
+id, 100055
+pattern, 63 6C 6F 75 64 5F 25 30 31 36 49 36 34 78 2E 64 61 74 00
+offset, 0
+
+id, 100058
+pattern, 4C 89 54 24 28 48 8D 05 ? ? ? ? 48 89 44 24 20 48 C7 44 24 50 00 00 00 00 C7 44 24 40 00 00 00 00 E8
+offset, 8
+rel_ref, 4
+
+id, 100061
+pattern, 48 8D 54 24 68 89 F1 41 B8 01 00 00 00 45 31 C9 E8 ? ? ? ? 48 85 C0 75 44
+offset, 16
+
+id, 100012
+pattern, 49 8D AC 24 68 02 00 00 48 8D B3 00 03 00 00 48 39 EE 0F 84 ? ? ? ? 0F B7 93 08 03 00 00
+offset, 18
+
+id, 100016
+pattern, 56 48 83 EC 30 48 89 CE 80 3D ? ? ? ? 00 0F 84 ? ? ? ? F3 0F 10 86 10 0C 00 00
+offset, 0
+
+id, 100024
+pattern, 48 8D 15 ? ? ? ? C1 E0 10 44 09 C8 41 C1 E0 08 41 09 C0 41 C1 E2 18 45 09 C2 44 89 14 8A C3
+offset, 3
+rel_ref, 4
+
+id, 100054
+pattern, 48 C7 44 24 3C 00 30 01 00 48 8B 06 48 89 F1 FF 50 58 48 89 F9 48 89 F2 49 89 C0 E8
+offset, 27
+
+id, 100118
+pattern, 0F B6 05 ? ? ? ? 48 8B 0D ? ? ? ? 48 C1 C1 1D 48 8B 05 ? ? ? ? 48 31 C8 48 C1 C0 20 80 E1 1F 80 C1 05 48 D3 C0 48 F7 D0 0F B6 0D ? ? ? ? 45 31 FF F6 C1 01 49 0F 44 C7 8B 48 28 C1 E1 02 C1 F9 02 39 48 18 0F 84 ? ? ? ? 49 89 D4 48 8D 4F 70
+offset, 3
+rel_ref, 4
+
+id, 100023
+optional
+
+id, 100027
+optional
+
+id, 100028
+optional
+
+id, 100041
+optional
+
+id, 100042
+optional
+
+id, 100044
+optional
+
+id, 100045
+optional
+
+id, 100046
+optional
+
+id, 100047
+optional
+
+id, 100062
+optional
+
+id, 100076
+optional
+
+id, 100077
+optional
+
+id, 100096
+optional
+
+id, 100114
+optional
+
+id, 100116
+optional
+
+id, 100143
+optional
+
+id, 100144
+optional
+
+id, 100145
+optional
+
+id, 100153
+optional
+
+id, 100155
+optional
+
+id, 100156
+optional
+
+id, 100157
+optional

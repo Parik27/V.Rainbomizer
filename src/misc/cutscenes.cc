@@ -17,7 +17,7 @@
 class parInstanceVisitor;
 
 void (*VisitTopLevelStructure_37027e) (parInstanceVisitor *,
-                                       cutfCutsceneFile2 *);
+                                       cutfCutsceneFile2 *, void *);
 
 class CutSceneRandomizer
 {
@@ -38,7 +38,8 @@ class CutSceneRandomizer
 
     /*******************************************************/
     static void
-    RandomizeCutScene (parInstanceVisitor *visitor, cutfCutsceneFile2 *file)
+    RandomizeCutScene (parInstanceVisitor *visitor, cutfCutsceneFile2 *file,
+                       void *p3)
     {
         for (int i = 0; i < file->pCutsceneObjects.Size; i++)
             {
@@ -72,7 +73,7 @@ class CutSceneRandomizer
                     default: continue;
                     }
             }
-        VisitTopLevelStructure_37027e (visitor, file);
+        VisitTopLevelStructure_37027e (visitor, file, p3);
     }
 
 public:
@@ -87,6 +88,7 @@ public:
         if (!Rainbomizer::Common::VerifyAndValidatePatterns (
                 "CutSceneRandomizer"))
             return;
+
 
         RegisterHook ((void *) GAMEADDR (100054), VisitTopLevelStructure_37027e,
                       RandomizeCutScene);

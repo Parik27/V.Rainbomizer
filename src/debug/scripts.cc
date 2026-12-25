@@ -302,7 +302,7 @@ class TTDFile
 
         fwrite (thread->GetName (), 1, 64, m_File);
         fwrite (&thread->m_Context.m_nThreadId, 4, 1, m_File);
-        fwrite (&thread->m_pStack, 8, 1, m_File);
+        fwrite (&thread->GetStack (), 8, 1, m_File);
 
         uint32_t numPages = program->GetTotalPages (program->m_nCodeSize);
         fwrite (&numPages, 4, 1, m_File);
@@ -334,7 +334,7 @@ class TTDFile
     WriteStack (scrThread *thread)
     {
         fwrite (&thread->m_Context.m_nStackSize, 4, 1, m_File);
-        fwrite (thread->m_pStack, 8, thread->m_Context.m_nStackSize, m_File);
+        fwrite (thread->GetStack (), 8, thread->m_Context.m_nStackSize, m_File);
     }
 
     void

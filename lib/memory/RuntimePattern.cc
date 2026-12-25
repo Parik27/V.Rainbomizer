@@ -1,17 +1,26 @@
 #include "RuntimePattern.hh"
 #include "common/logger.hh"
 #include "injector/injector.hpp"
-#include <cstdint>
 #include <memory/MemorySignature.hh>
 
+#include <algorithm>
+#include <cctype>
+#include <charconv>
 #include <cstdint>
-#include <windows.h>
+#include <optional>
 #include <psapi.h>
 #include <ranges>
 #include <string>
-#include <algorithm>
+#include <string_view>
+#include <windows.h>
 
 using namespace Rainbomizer;
+
+struct ModuleBounds
+{
+    uint8_t *start = nullptr;
+    uint8_t *end   = nullptr;
+};
 
 static uint8_t *
 GetGameAddressStart ()
@@ -20,50 +29,105 @@ GetGameAddressStart ()
     return reinterpret_cast<uint8_t *> (hModule);
 }
 
-static uint8_t *
-GetGameAddressEnd ()
+static ModuleBounds
+GetGameModuleBounds ()
 {
     HMODULE hModule = GetModuleHandleW (nullptr);
     if (!hModule)
-        return nullptr;
+        return {};
 
     MODULEINFO moduleInfo{};
     if (!GetModuleInformation (GetCurrentProcess (), hModule, &moduleInfo,
                                sizeof (moduleInfo)))
-        return nullptr;
+        return {};
 
-    return reinterpret_cast<uint8_t *> (
-        reinterpret_cast<std::uintptr_t> (moduleInfo.lpBaseOfDll)
-        + moduleInfo.SizeOfImage);
+    auto *start = reinterpret_cast<uint8_t *> (moduleInfo.lpBaseOfDll);
+    auto *end   = start + moduleInfo.SizeOfImage;
+    return {start, end};
+}
+
+static constexpr std::string_view
+Trim (std::string_view sv)
+{
+    while (!sv.empty () && std::isspace (static_cast<unsigned char> (sv.front ())))
+        sv.remove_prefix (1);
+    while (!sv.empty () && std::isspace (static_cast<unsigned char> (sv.back ())))
+        sv.remove_suffix (1);
+    return sv;
+}
+
+static bool
+EqualsIgnoreCase (std::string_view a, std::string_view b)
+{
+    if (a.size () != b.size ())
+        return false;
+
+    for (size_t i = 0; i < a.size (); ++i)
+        {
+            if (std::tolower (static_cast<unsigned char> (a[i]))
+                != std::tolower (static_cast<unsigned char> (b[i])))
+                return false;
+        }
+    return true;
+}
+
+template <typename T>
+static bool
+ParseInt (std::string_view sv, T &out, int base = 10)
+{
+    sv = Trim (sv);
+    if (sv.empty ())
+        return false;
+
+    if (sv.starts_with ("0x") || sv.starts_with ("0X"))
+        {
+            sv.remove_prefix (2);
+            base = 16;
+        }
+
+    auto [ptr, ec] = std::from_chars (sv.data (), sv.data () + sv.size (), out, base);
+    return ec == std::errc {} && ptr == sv.data () + sv.size ();
+}
+
+RuntimePatternManager::RuntimePattern::RuntimePattern (std::string_view sv)
+{
+    for (const auto token :
+         std::views::split (sv, ' ')
+             | std::views::filter ([] (const auto i) { return !i.empty (); }))
+        {
+            auto [byte, mask] = MemorySignature::NibbleMaskFromString (token);
+            bytes.push_back (byte);
+            masks.push_back (mask);
+        }
 }
 
 uintptr_t
-RuntimePatternManager::RuntimePattern::Resolve (uintptr_t addr)
+RuntimePatternManager::RuntimePattern::Resolve (uintptr_t addr) const
 {
-    for (auto &resolver : resolvers)
+    for (const auto &resolver : resolvers)
         {
             switch (resolver.type)
                 {
                 case Resolver::RESOLVER_OFFSET:
-                    addr = addr + resolver.data.offset;
+                    addr += resolver.offset;
                     break;
 
                 case Resolver::RESOLVER_BRANCH:
                     addr = injector::GetBranchDestination (addr).as_int ();
                     break;
 
-                    case Resolver::RESOLVER_REL_REF: {
-                        uint32_t offset = injector::ReadMemory<uint32_t> (addr);
-                        addr = addr + offset + resolver.data.nextInstOffset;
-                        break;
-                    }
+                case Resolver::RESOLVER_REL_REF: {
+                    int32_t offset = injector::ReadMemory<int32_t> (addr);
+                    addr = static_cast<uintptr_t> (
+                        static_cast<intptr_t> (addr) + offset + resolver.offset);
+                    break;
+                }
 
-                    case Resolver::RESOLVER_RVA: {
-                        uint32_t offset = injector::ReadMemory<uint32_t> (addr);
-
-                        addr = addr + offset
-                               + uintptr_t (GetGameAddressStart ());
-                    }
+                case Resolver::RESOLVER_RVA: {
+                    uint32_t offset = injector::ReadMemory<uint32_t> (addr);
+                    addr = offset + reinterpret_cast<uintptr_t> (GetGameAddressStart ());
+                    break;
+                }
                 }
         }
 
@@ -73,114 +137,61 @@ RuntimePatternManager::RuntimePattern::Resolve (uintptr_t addr)
 void
 RuntimePatternManager::ResolvePatterns ()
 {
-    uint8_t *start = GetGameAddressStart ();
-    uint8_t *end   = GetGameAddressEnd ();
+    const auto [start, end] = GetGameModuleBounds ();
+    if (!start || !end || start >= end)
+        return;
 
-    while (start != end)
+    const uint8_t *current = start;
+
+    auto checkAndResolve = [&] (RuntimePatternBucketEntry &entry) {
+        if (entry.resolvedAddress != 0)
+            return;
+
+        const uint8_t *patternStart = current + entry.offset;
+        if (patternStart < start || patternStart + entry.pattern.bytes.size () > end)
+            return;
+
+        if (entry.pattern.Check (patternStart))
+            {
+                if (--entry.matchIdx == 0)
+                    {
+                        entry.resolvedAddress = entry.pattern.Resolve (
+                            reinterpret_cast<uintptr_t> (patternStart));
+                        m_resolvedAddresses[entry.id] = entry.resolvedAddress;
+                    }
+            }
+    };
+
+    while (current < end)
         {
-            for (auto &pattern : PatternBuckets[*start])
-                {
-                    if (pattern.resolvedAddress == 0
-                        && pattern.pattern.Check (start + pattern.offset))
-                        {
-                            pattern.matchIdx -= 1;
-                            if (pattern.matchIdx == 0)
-                                {
-                                    pattern.resolvedAddress
-                                        = pattern.pattern.Resolve (
-                                            uintptr_t (start) + pattern.offset);
-                                }
-                        }
-                }
+            for (auto &entry : PatternBuckets[*current])
+                checkAndResolve (entry);
 
-            for (auto &pattern : PatternBuckets.back ())
-                {
-                    if (pattern.resolvedAddress == 0
-                        && pattern.pattern.Check (start + pattern.offset))
-                        {
-                            pattern.matchIdx -= 1;
-                            if (pattern.matchIdx == 0)
-                                {
-                                    pattern.resolvedAddress
-                                        = pattern.pattern.Resolve (
-                                            uintptr_t (start) + pattern.offset);
-                                }
-                        }
-                }
+            for (auto &entry : PatternBuckets.back ())
+                checkAndResolve (entry);
 
-            start++;
+            ++current;
         }
 }
 
 void
 RuntimePatternManager::AddPattern (const RuntimePattern &pattern, int id, int matchIdx)
 {
-    for (int32_t i = 0; i < pattern.bytes.size (); i++)
+    if (pattern.bytes.empty ())
+        return;
+
+    for (size_t i = 0; i < pattern.bytes.size (); ++i)
         {
             if (pattern.masks[i] == 0)
                 {
                     PatternBuckets[pattern.bytes[i]].push_back (
-                        RuntimePatternBucketEntry{id, pattern, -i, matchIdx});
-
+                        RuntimePatternBucketEntry{id, pattern, -static_cast<int32_t> (i), matchIdx});
                     return;
                 }
         }
 
     PatternBuckets.back ().push_back (
         RuntimePatternBucketEntry{id, pattern, 0, matchIdx});
-}
-
-static inline std::string
-TrimString (const std::string &s)
-{
-    size_t begin = 0;
-    while (begin < s.size ()
-           && std::isspace (static_cast<unsigned char> (s[begin])))
-        begin++;
-
-    size_t end = s.size ();
-    while (end > begin
-           && std::isspace (static_cast<unsigned char> (s[end - 1])))
-        end--;
-
-    return s.substr (begin, end - begin);
-}
-
-static inline std::vector<std::string>
-SplitCommaSeparated (const std::string &line)
-{
-    std::vector<std::string> parts;
-    size_t                   start = 0;
-
-    while (start <= line.size ())
-        {
-            size_t pos = line.find (',', start);
-            if (pos == std::string::npos)
-                {
-                    parts.push_back (TrimString (line.substr (start)));
-                    break;
-                }
-
-            parts.push_back (TrimString (line.substr (start, pos - start)));
-            start = pos + 1;
-        }
-
-    return parts;
-}
-
-static inline bool
-ParseInteger (const std::string &text, int32_t &out)
-{
-    if (text.empty ())
-        return false;
-
-    char *end   = nullptr;
-    long  value = std::strtol (text.c_str (), &end, 0);
-    if (end == text.c_str () || *end != '\0')
-        return false;
-
-    out = static_cast<int32_t> (value);
-    return true;
 }
 
 void
@@ -191,90 +202,108 @@ RuntimePatternManager::ReadFromFile (FILE *file)
 
     char buffer[4096];
 
-    std::string                           currentId;
-    std::string                           currentPattern;
-    std::vector<RuntimePattern::Resolver> currentResolvers;
-    int32_t                               currentOffset = 0;
-    bool                                  haveOffset    = false;
-    bool                                  havePattern   = false;
+    struct PendingPattern
+    {
+        std::optional<int> id;
+        std::string patternStr;
+        std::vector<RuntimePattern::Resolver> resolvers;
+        int matchIdx = 1;
+        bool isOptional = false;
+
+        void Reset ()
+        {
+            id.reset ();
+            patternStr.clear ();
+            resolvers.clear ();
+            matchIdx = 1;
+            isOptional = false;
+        }
+    } pending;
 
     auto flushCurrent = [&] () {
-        if (!havePattern)
+        if (!pending.id.has_value ())
+            return;
+
+        const int id = *pending.id;
+
+        if (pending.isOptional)
+            SetOptional (id, true);
+
+        if (!pending.patternStr.empty ())
             {
-                currentId.clear ();
-                currentPattern.clear ();
-                currentResolvers.clear ();
-                haveOffset = false;
-                return;
+                RuntimePattern pattern (pending.patternStr);
+                pattern.resolvers = std::move (pending.resolvers);
+                if (!pattern.bytes.empty ())
+                    AddPattern (pattern, id, pending.matchIdx);
             }
 
-        RuntimePattern pattern (currentPattern);
-
-        pattern.resolvers = currentResolvers;
-
-        int id;
-        ParseInteger (currentId, id);
-        if (pattern.bytes.size () > 1)
-            AddPattern (pattern, id);
-
-        currentId.clear ();
-        currentPattern.clear ();
-        currentResolvers.clear ();
-        haveOffset  = false;
-        havePattern = false;
+        pending.Reset ();
     };
 
     while (std::fgets (buffer, sizeof (buffer), file) != nullptr)
         {
-            std::string line = TrimString (buffer);
-            if (line.empty () || line[0] == '#' || line.rfind ("//", 0) == 0)
+            std::string_view line = Trim (buffer);
+            if (line.empty () || line.starts_with ('#') || line.starts_with ("//"))
                 continue;
 
-            auto parts = SplitCommaSeparated (line);
-            if (parts.empty ())
-                continue;
+            std::string_view key = line;
+            std::string_view value;
+            if (const auto commaPos = line.find (','); commaPos != std::string_view::npos)
+                {
+                    key   = Trim (line.substr (0, commaPos));
+                    value = Trim (line.substr (commaPos + 1));
+                }
 
-            std::string key = parts[0];
-            std::transform (key.begin (), key.end (), key.begin (),
-                            [] (unsigned char c) {
-                                return static_cast<char> (std::tolower (c));
-                            });
-
-            if (key == "id")
+            if (EqualsIgnoreCase (key, "id"))
                 {
                     flushCurrent ();
-                    currentId = (parts.size () > 1) ? parts[1] : std::string ();
+                    int idVal = 0;
+                    if (ParseInt (value, idVal))
+                        pending.id = idVal;
                     continue;
                 }
 
-            if (key == "pattern")
+            if (EqualsIgnoreCase (key, "pattern"))
                 {
-                    currentPattern
-                        = (parts.size () > 1) ? parts[1] : std::string ();
-                    havePattern = true;
+                    pending.patternStr = value;
                     continue;
                 }
 
-            if (key == "rel_ref" || key == "rva_ref" || key == "branch"
-                || key == "offset")
+            if (EqualsIgnoreCase (key, "optional"))
+                {
+                    if (value.empty () || EqualsIgnoreCase (value, "true") || value == "1")
+                        pending.isOptional = true;
+                    else if (EqualsIgnoreCase (value, "false") || value == "0")
+                        pending.isOptional = false;
+                    continue;
+                }
+
+            if (EqualsIgnoreCase (key, "match"))
+                {
+                    int matchVal = 0;
+                    if (ParseInt (value, matchVal))
+                        pending.matchIdx = (matchVal == 0) ? 1 : (matchVal + 1);
+                    continue;
+                }
+
+            if (EqualsIgnoreCase (key, "offset") || EqualsIgnoreCase (key, "rel_ref")
+                || EqualsIgnoreCase (key, "branch") || EqualsIgnoreCase (key, "rva_ref"))
                 {
                     RuntimePattern::Resolver resolver{};
-                    resolver.type
-                        = (key == "offset")
-                              ? RuntimePattern::Resolver::RESOLVER_OFFSET
-                          : (key == "rel_ref")
-                              ? RuntimePattern::Resolver::RESOLVER_REL_REF
-                          : (key == "branch")
-                              ? RuntimePattern::Resolver::RESOLVER_BRANCH
-                              : RuntimePattern::Resolver::RESOLVER_RVA;
-
-                    int32_t value = 0;
-                    if (parts.size () > 1 && ParseInteger (parts[1], value))
-                        resolver.data.offset = value;
+                    if (EqualsIgnoreCase (key, "offset"))
+                        resolver.type = RuntimePattern::Resolver::RESOLVER_OFFSET;
+                    else if (EqualsIgnoreCase (key, "rel_ref"))
+                        resolver.type = RuntimePattern::Resolver::RESOLVER_REL_REF;
+                    else if (EqualsIgnoreCase (key, "branch"))
+                        resolver.type = RuntimePattern::Resolver::RESOLVER_BRANCH;
                     else
-                        resolver.data.offset = 0;
+                        resolver.type = RuntimePattern::Resolver::RESOLVER_RVA;
 
-                    currentResolvers.push_back (resolver);
+                    int32_t offsetVal = 0;
+                    if (ParseInt (value, offsetVal))
+                        resolver.offset = offsetVal;
+
+                    pending.resolvers.push_back (resolver);
                     continue;
                 }
         }
@@ -282,30 +311,28 @@ RuntimePatternManager::ReadFromFile (FILE *file)
     flushCurrent ();
 }
 
-uintptr_t RuntimePatternManager::GetResolvedAddress (int id) const
+uintptr_t
+RuntimePatternManager::GetResolvedAddress (int id) const
 {
-    for (auto &bucket : PatternBuckets)
-        {
-            for (auto &entry : bucket)
-                {
-                    if (entry.id == id && entry.resolvedAddress)
-                        {
-                            return entry.resolvedAddress;
-                        }
-                }
-        }
+    const auto it = m_resolvedAddresses.find (id);
+    if (it != m_resolvedAddresses.end ())
+        return it->second;
 
     return 0;
 }
 
-RuntimePatternManager::RuntimePattern::RuntimePattern (std::string_view sv)
+bool
+RuntimePatternManager::IsOptional (int id) const
 {
-    for (const auto i :
-         std::views::split (sv, ' ')
-             | std::views::filter ([] (const auto i) { return i.size () > 0; }))
-        {
-            auto [byte, mask] = MemorySignature::NibbleMaskFromString (i);
-            bytes.push_back(byte);
-            masks.push_back(mask);
-        }
+    return m_optionalIds.find (id) != m_optionalIds.end ();
 }
+
+void
+RuntimePatternManager::SetOptional (int id, bool optional)
+{
+    if (optional)
+        m_optionalIds.insert (id);
+    else
+        m_optionalIds.erase (id);
+}
+

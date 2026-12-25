@@ -209,17 +209,20 @@ public:
                 = rage::atStringHash (PR::Config ().ForcedPed);
 
         // Hooks
-        RegisterHook ((void *) GAMEADDR (100008),
-                      CPedFactory_CreateNonCopPed_5c6,
-                      RandomizePed<CPedFactory_CreateNonCopPed_5c6>);
 
-        if (PR::Config ().UseCutsceneModelsFile)
-            REGISTER_HOOK (100009, RandomizeCutscenePeds, void,
-                           class CCutsceneAnimatedActorEntity *, uint32_t,
-                           bool);
+        // Hook to randomize cop peds
+        REGISTER_HOOK (100008, RandomizePed, CPed *, CPedFactory *, uint8_t *,
+                       uint32_t, uint64_t, uint8_t);
 
+        // Hook to randomize normal ped (non-cop)
         REGISTER_HOOK (100010, RandomizePed, CPed *, CPedFactory *, uint8_t *,
                        uint32_t, uint64_t, uint8_t);
+
+        // Hook to randomize cutscene ped
+        if (PR::Config ().UseCutsceneModelsFile)
+            REGISTER_MH_HOOK (100009, RandomizeCutscenePeds, void,
+                              class CCutsceneAnimatedActorEntity *, uint32_t,
+                              bool);
 
         PR::Initialise ();
     }
