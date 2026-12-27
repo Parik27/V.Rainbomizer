@@ -1296,7 +1296,9 @@ id, 100027
 optional
 
 id, 100028
-optional
+pattern, 0f b6 3c 08 0f b6 2d ? ? ? ? 80 3d ? ? ? ? 00 74 1a 40 84 ed
+offset, 7
+rel_ref, 4
 
 id, 100041
 optional
@@ -1344,7 +1346,7 @@ id, 100145
 optional
 
 id, 100153
-optional
+pattern, 41 56 56 57 53 48 83 ec 38 0f 29 74 24 20 48 8b 99 08 04 00 00 0f b7 83 d8 00 00 00 83 e0 07 66 83 f8 03
 
 id, 100155
 optional

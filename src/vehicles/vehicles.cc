@@ -5,6 +5,7 @@
 #include "CStreaming.hh"
 #include "common/common.hh"
 #include "common/logger.hh"
+#include "common/minhook.hh"
 #include "CEntity.hh"
 #include "UtilsHooking.hh"
 #include <CMath.hh>
@@ -26,7 +27,6 @@
 using namespace NativeLiterals;
 
 CEntity *(*CPools__GetAtEntity) (int);
-bool (*CVehicle__IsVehDriveable4137) (void *, bool, bool, bool);
 
 class ScriptVehicleRandomizer
 {
@@ -278,19 +278,32 @@ class ScriptVehicleRandomizer
         return true;
     }
 
+    inline static thread_local bool bInIsVehDriveable = false;
+
     /*******************************************************/
+    static void
+    TrackIsVehDriveable (scrThread::Info *, bool before)
+    {
+        bInIsVehDriveable = before;
+    }
+
+    /*******************************************************/
+    template <auto &CVehicleDamage__GetIsDriveable>
     static bool
     IsVehDriveableHook (void *p1, bool p2, bool p3, bool p4)
     {
-        return true;
+        if (bInIsVehDriveable)
+            return true;
+
+        return CVehicleDamage__GetIsDriveable (p1, p2, p3, p4);
     }
 
     /*******************************************************/
     static void
     InitialiseRandomVehiclesHook ()
     {
-        // RegisterHook ((void *) GAMEADDR (100153), CVehicle__IsVehDriveable4137,
-        //               IsVehDriveableHook);
+        REGISTER_MH_HOOK (100153, IsVehDriveableHook, bool, void *, bool, bool,
+                          bool);
 
         ReplaceJmpHook__fastcall<0x7c1c0, uint32_t, uint32_t, Vector3_native *,
                                  float, bool, bool> (
@@ -409,6 +422,8 @@ public:
         HOOK ("APPLY_FORCE_TO_ENTITY", FixFinaleC2Physics);
         HOOK_A ("IS_VEHICLE_MODEL", RemoveTriathlonFailState);
         HOOK_A ("IS_PED_IN_MODEL", RemoveTriathlonFailState);
+        NativeCallbackMgr::Add<"IS_VEHICLE_DRIVEABLE"_joaat,
+                               TrackIsVehDriveable> ();
 
         "SET_VEHICLE_EXTRA"_n.Hook (FixBrokenHelicopters);
 

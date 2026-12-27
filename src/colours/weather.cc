@@ -8,6 +8,7 @@
 #include <common/config.hh>
 #include <mutex>
 #include "memory/GameAddress.hh"
+#include "GameVersion.hh"
 #include "weather_Timecycle.hh"
 #include <future>
 #include "common/common.hh"
@@ -38,8 +39,9 @@ class WeatherRandomizer
     }
     RB_C_CONFIG_END
 
-    inline static bool  bEnableSnow        = false;
-    inline static void *CRenderer_SnowPass = nullptr;
+    inline static bool                   bEnableSnow        = false;
+    inline static void                  *CRenderer_SnowPass = nullptr;
+    inline static GameVariable<bool, 100028> g_bForceSnowPass{};
 
     /*******************************************************/
     static void
@@ -136,25 +138,25 @@ class WeatherRandomizer
         });
     }
 
-    // /*******************************************************/
-    // template <auto &DC_CallFunction>
-    // static void
-    // SnowHook (void *Function)
-    // {
-    //     if (bEnableSnow)
-    //         DC_CallFunction (CRenderer_SnowPass);
+    /*******************************************************/
+    template <auto &DC_CallFunction>
+    static void
+    SnowHook (void *Function)
+    {
+        if (bEnableSnow)
+            DC_CallFunction (CRenderer_SnowPass);
 
-    //     DC_CallFunction (Function);
-    // }
+        DC_CallFunction (Function);
+    }
 
-    // /*******************************************************/
-    // void
-    // InitialiseSnowHooks ()
-    // {
-    //     CRenderer_SnowPass = (void *) GAMEADDR (100027);
+    /*******************************************************/
+    void
+    InitialiseSnowHooks ()
+    {
+        CRenderer_SnowPass = (void *) GAMEADDR (100027);
 
-    //     REGISTER_HOOK (100028, SnowHook, void, void *);
-    // }
+        REGISTER_HOOK (100028, SnowHook, void, void *);
+    }
 
 public:
     /*******************************************************/
@@ -180,9 +182,20 @@ public:
 
         if (Config ().RandomSnow)
             {
-                // InitialiseSnowHooks ();
-                // Rainbomizer::Events ().OnFade +=
-                //     [] () { bEnableSnow = RandomBool (Config ().SnowOdds); };
+                if (GameVersion::IsEnhanced ())
+                    {
+                        Rainbomizer::Events ().OnFade += [] () {
+                            g_bForceSnowPass.Get ()
+                                = RandomBool (Config ().SnowOdds);
+                        };
+                    }
+                else
+                    {
+                        InitialiseSnowHooks ();
+                        Rainbomizer::Events ().OnFade += [] () {
+                            bEnableSnow = RandomBool (Config ().SnowOdds);
+                        };
+                    }
             }
 
         if (Config ().RandomizeWeather)

@@ -661,7 +661,8 @@ offset, 15
 
 id, 100153
 pattern, ? 8d ? ? ? ? ? ? 8a c1 ? 8a d1 e8 ? ? ? ? 84 c0 74 ?
-offset, 13
+offset, 14
+rel_ref, 4
 
 id, 100154
 pattern, 8b ec ? 83 ec 50 f3 0f 10 02 f3 0f 10 4a 08
