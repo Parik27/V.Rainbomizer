@@ -4,6 +4,7 @@ project(V.Rainbomizer)
 include(cmake/Minhook.cmake)
 
 option(ENABLE_DEBUG_MENU "Enables an imgui-menu for debugging purposes")
+option(GENERATE_PATTERN_DEPS "Build with .pat_ids sections and add update_pattern_deps target (use with Clang)" OFF)
 
 # C++20
 if (MSVC_VERSION GREATER_EQUAL "1900")
@@ -33,29 +34,43 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 
-add_library(RainbomizerObjects OBJECT ${SOURCES})
+set(PATTERN_FILES
+  ${CMAKE_CURRENT_SOURCE_DIR}/data/patterns_legacy.bin
+  ${CMAKE_CURRENT_SOURCE_DIR}/data/patterns_enhanced.bin)
+set(GENERATED_PATTERN_INIT "${CMAKE_CURRENT_BINARY_DIR}/GeneratedPatternInit.cpp")
 
-foreach(src IN LISTS SOURCES)
-    get_filename_component(file_name ${src} NAME)
-    string(REPLACE "." "_" safe_name ${file_name})
-    string(REPLACE "-" "_" safe_name ${safe_name})
-    set_property(SOURCE ${src} APPEND PROPERTY COMPILE_DEFINITIONS TU_NAME=${safe_name})
-endforeach()
-
-set(GENERATED_CPP "${CMAKE_CURRENT_BINARY_DIR}/GeneratedPatternCheck.cpp")
 add_custom_command(
-    OUTPUT ${GENERATED_CPP}
-    COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/scripts/extract_patterns.py
-            ${GENERATED_CPP}
-            $<TARGET_OBJECTS:RainbomizerObjects>
-    DEPENDS $<TARGET_OBJECTS:RainbomizerObjects> ${CMAKE_CURRENT_SOURCE_DIR}/scripts/extract_patterns.py
-    COMMENT "Extracting pattern requirements from object files..."
-    VERBATIM
+  OUTPUT ${GENERATED_PATTERN_INIT}
+  COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_pattern_init.py
+          --output ${GENERATED_PATTERN_INIT}
+          --patterns ${PATTERN_FILES}
+  DEPENDS ${PATTERN_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/generate_pattern_init.py
+  COMMENT "Generating GameAddress initializer from pattern files..."
+  VERBATIM
 )
 
-add_library(${PROJECT_NAME} SHARED
-  ${GENERATED_CPP}
-)
+if (GENERATE_PATTERN_DEPS)
+  add_library(RainbomizerObjects OBJECT ${SOURCES})
+  target_compile_definitions(RainbomizerObjects PUBLIC NOMINMAX ENABLE_PATTERN_TRACKING)
+  target_link_libraries(RainbomizerObjects PUBLIC dbghelp minhook)
+
+  add_custom_target(update_pattern_deps
+      COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/scripts/extract_patterns.py
+              --patterns ${PATTERN_FILES}
+              --objs $<TARGET_OBJECTS:RainbomizerObjects>
+      DEPENDS RainbomizerObjects ${CMAKE_CURRENT_SOURCE_DIR}/scripts/extract_patterns.py
+      COMMENT "Updating pattern dependency annotations from object files..."
+      VERBATIM
+      COMMAND_EXPAND_LISTS
+  )
+
+  add_library(${PROJECT_NAME} SHARED $<TARGET_OBJECTS:RainbomizerObjects> ${GENERATED_PATTERN_INIT})
+  target_link_libraries(${PROJECT_NAME} PUBLIC RainbomizerObjects)
+else()
+  add_library(${PROJECT_NAME} SHARED ${SOURCES} ${GENERATED_PATTERN_INIT})
+  target_link_libraries(${PROJECT_NAME} PUBLIC dbghelp minhook)
+  target_compile_definitions(${PROJECT_NAME} PUBLIC NOMINMAX)
+endif()
 
 if (ENABLE_DEBUG_MENU)
   include(cmake/DebugImgui.cmake)
@@ -63,7 +78,3 @@ endif()
 
 # Properties
 set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX ".asi")
-target_link_libraries(RainbomizerObjects PUBLIC dbghelp minhook)
-target_link_libraries(${PROJECT_NAME} PUBLIC RainbomizerObjects)
-
-target_compile_definitions(RainbomizerObjects PUBLIC NOMINMAX)

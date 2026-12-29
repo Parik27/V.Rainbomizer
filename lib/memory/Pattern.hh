@@ -57,11 +57,11 @@ struct Pattern
     }
 };
 
+#ifdef ENABLE_PATTERN_TRACKING
 #if defined(_MSC_VER) && !defined(__clang__)
     #pragma section(".pat_ids$a", read)
     #pragma section(".pat_ids$m", read)
     #pragma section(".pat_ids$z", read)
-    // Markers to find the start and end of the integer array
     __declspec(allocate(".pat_ids$a")) inline const uint32_t pat_ids_start = 0;
     __declspec(allocate(".pat_ids$z")) inline const uint32_t pat_ids_end = 0;
 
@@ -81,13 +81,4 @@ template<uintptr_t ID>
 struct PatternTracker {
     EMBED_ID(ID);
 };
-
-#define CONCAT_IMPL(a, b) a ## b
-#define CONCAT(a, b) CONCAT_IMPL(a, b)
-
-extern bool CONCAT(VerifyPatterns_, TU_NAME)();
-
-inline static consteval auto GetPatternVerificationFunction()
-{
-    return &CONCAT(VerifyPatterns_, TU_NAME);
-}
+#endif

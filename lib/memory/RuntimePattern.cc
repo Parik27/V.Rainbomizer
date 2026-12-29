@@ -207,6 +207,7 @@ RuntimePatternManager::ReadFromFile (FILE *file)
         std::optional<int> id;
         std::string patternStr;
         std::vector<RuntimePattern::Resolver> resolvers;
+        std::vector<std::string> usedBy;
         int matchIdx = 1;
         bool isOptional = false;
 
@@ -215,6 +216,7 @@ RuntimePatternManager::ReadFromFile (FILE *file)
             id.reset ();
             patternStr.clear ();
             resolvers.clear ();
+            usedBy.clear ();
             matchIdx = 1;
             isOptional = false;
         }
@@ -228,6 +230,9 @@ RuntimePatternManager::ReadFromFile (FILE *file)
 
         if (pending.isOptional)
             SetOptional (id, true);
+
+        for (const auto &tu : pending.usedBy)
+            m_tuDependencies[tu].insert (id);
 
         if (!pending.patternStr.empty ())
             {
@@ -286,6 +291,18 @@ RuntimePatternManager::ReadFromFile (FILE *file)
                     continue;
                 }
 
+            if (EqualsIgnoreCase (key, "used_by"))
+                {
+                    for (const auto part : std::views::split (value, ','))
+                        {
+                            auto tu = Trim (std::string_view (part.begin (),
+                                                              part.end ()));
+                            if (!tu.empty ())
+                                pending.usedBy.emplace_back (tu);
+                        }
+                    continue;
+                }
+
             if (EqualsIgnoreCase (key, "offset") || EqualsIgnoreCase (key, "rel_ref")
                 || EqualsIgnoreCase (key, "branch") || EqualsIgnoreCase (key, "rva_ref"))
                 {
@@ -325,6 +342,38 @@ bool
 RuntimePatternManager::IsOptional (int id) const
 {
     return m_optionalIds.find (id) != m_optionalIds.end ();
+}
+
+RuntimePatternManager &
+RuntimePatternManager::Get ()
+{
+    static RuntimePatternManager s_manager;
+    return s_manager;
+}
+
+bool
+RuntimePatternManager::VerifyTU (std::string_view tuName) const
+{
+    if (const auto sep = tuName.find_last_of ("/\\");
+        sep != std::string_view::npos)
+        tuName.remove_prefix (sep + 1);
+
+    const auto it = m_tuDependencies.find (std::string (tuName));
+    if (it == m_tuDependencies.end ())
+        return true;
+
+    bool allOk = true;
+    for (int id : it->second)
+        {
+            if (GetResolvedAddress (id) == 0 && !IsOptional (id))
+                {
+                    Logger::LogMessage (
+                        "Pattern %d required by %.*s failed to resolve", id,
+                        static_cast<int> (tuName.size ()), tuName.data ());
+                    allOk = false;
+                }
+        }
+    return allOk;
 }
 
 void

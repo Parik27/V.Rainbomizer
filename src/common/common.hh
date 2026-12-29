@@ -3,7 +3,8 @@
 #include "common/config.hh"
 #include "common/logger.hh"
 #include "memory/GameAddress.hh"
-#include "memory/Pattern.hh"
+#include "memory/RuntimePattern.hh"
+#include <source_location>
 #include <vector>
 #include <functional>
 #include <cstdio>
@@ -38,13 +39,15 @@ public:
     static FILE *GetRainbomizerDataFile (const std::string &name,
                                          const std::string &mode = "r");
 
-    template<auto VerifyFunction = GetPatternVerificationFunction ()>
-    inline static bool VerifyAndValidatePatterns (const std::string &randomizerName)
+    inline static bool
+    VerifyAndValidatePatterns (
+        const std::string   &randomizerName,
+        std::source_location loc = std::source_location::current ())
     {
-        if (!ConfigManager::ReadGlobalBool("ValidatePatterns"))
+        if (!ConfigManager::ReadGlobalBool ("ValidatePatterns"))
             return true;
 
-        if (!VerifyFunction ())
+        if (!RuntimePatternManager::Get ().VerifyTU (loc.file_name ()))
             {
                 Logger::LogMessage ("Randomizer '%s' will be disabled because "
                                     "its required patterns failed to resolve",

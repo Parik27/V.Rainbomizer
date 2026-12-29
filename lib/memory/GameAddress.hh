@@ -31,14 +31,23 @@ template <uintptr_t Address> class GameAddress
     inline static bool unresolvedMessagePrinted = false;
 #endif
 
+    static void
+    TrackPattern ()
+    {
+#ifdef ENABLE_PATTERN_TRACKING
+        (void) PatternTracker<Address>::entry;
+#endif
+    }
+
 public:
     static uintptr_t
     Get ()
     {
-        (void)PatternTracker<Address>::entry;
+        TrackPattern ();
 
 #ifdef DEBUG_GAME_ADDRESSES
-        if (!resolved && !std::exchange (unresolvedMessagePrinted, true))
+        if (!resolutionInfo.IsResolved
+            && !std::exchange (unresolvedMessagePrinted, true))
             Rainbomizer::Logger::LogMessage (
                 "Address %08x used before resolution", Address);
 #endif
@@ -49,7 +58,7 @@ public:
     static T
     GetAs ()
     {
-        return reinterpret_cast<T>(resolvedAddress);
+        return reinterpret_cast<T> (Get ());
     }
 
     template <typename T>
@@ -69,12 +78,14 @@ public:
     static bool
     IsResolved ()
     {
+        TrackPattern ();
         return resolutionInfo.IsResolved;
     }
 
     static bool
     IsOptional ()
     {
+        TrackPattern ();
         return resolutionInfo.IsOptional;
     }
 
@@ -87,6 +98,7 @@ public:
     static const uintptr_t &
     GetResolvedAddress ()
     {
+        TrackPattern ();
         return resolvedAddress;
     }
 

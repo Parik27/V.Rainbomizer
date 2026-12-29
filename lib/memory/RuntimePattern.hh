@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include <string_view>
 #include <vector>
 #include <cstdint>
@@ -62,8 +63,11 @@ private:
     std::array<std::vector<RuntimePatternBucketEntry>, 257> PatternBuckets;
     std::unordered_set<int> m_optionalIds;
     std::unordered_map<int, uintptr_t> m_resolvedAddresses;
+    std::unordered_map<std::string, std::unordered_set<int>> m_tuDependencies;
 
 public:
+    static RuntimePatternManager &Get ();
+
     void ResolvePatterns ();
     void AddPattern (const RuntimePattern &pattern, int id, int matchIdx = 1);
 
@@ -72,6 +76,8 @@ public:
 
     bool IsOptional (int id) const;
     void SetOptional (int id, bool optional = true);
+
+    bool VerifyTU (std::string_view tuName) const;
 };
 
 } // namespace Rainbomizer

@@ -36,7 +36,7 @@ MemoryManager::InitialiseAllPatterns ()
         patternsFile = Rainbomizer::Common::GetRainbomizerDataFile (
             "patterns_legacy.bin");
 
-    Rainbomizer::RuntimePatternManager manager;
+    auto &manager = Rainbomizer::RuntimePatternManager::Get ();
     manager.ReadFromFile (patternsFile);
     manager.ResolvePatterns ();
 
